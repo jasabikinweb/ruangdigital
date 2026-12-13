@@ -154,7 +154,7 @@
 
                 <!-- Tombol Aksi Header -->
                 <div class="flex items-center gap-2.5 sm:gap-3">
-                    <button type="button" onclick="openAdminModal()" title="Panel Admin Ruang Digital" class="p-2.5 rounded-xl bg-ocean-800/80 hover:bg-ocean-700 text-sky-300 border border-sky-400/25 transition-all focus:outline-none focus:ring-2 focus:ring-sky-400">
+                    <button type="button" id="openAdminBtn" onclick="openAdminModal()" title="Panel Admin Ruang Digital" class="p-2.5 rounded-xl bg-ocean-800/80 hover:bg-ocean-700 text-sky-300 border border-sky-400/25 transition-all focus:outline-none focus:ring-2 focus:ring-sky-400 cursor-pointer">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                         </svg>
@@ -598,7 +598,7 @@
         <div class="ocean-card max-w-3xl w-full rounded-3xl overflow-hidden shadow-2xl border border-sky-400/40">
             <div class="relative bg-ocean-950">
                 <img id="previewModalImg" src="" alt="Preview Proyek Ruang Digital" class="w-full max-h-[60vh] object-cover">
-                <button type="button" onclick="closePreviewModal()" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-ocean-950/80 hover:bg-red-500 text-white flex items-center justify-center border border-white/20 transition-colors">
+                <button type="button" onclick="closePreviewModal()" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-ocean-950/80 hover:bg-red-500 text-white flex items-center justify-center border border-white/20 transition-colors cursor-pointer">
                     &times;
                 </button>
             </div>
@@ -613,10 +613,10 @@
                     <a id="previewModalWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa flex-1 py-3 px-5 rounded-xl text-sm font-bold text-white text-center">
                         Pesan Konsep Seperti Ini via WA
                     </a>
-                    <button type="button" id="previewModalEditBtn" onclick="openEditPortfolioFromPreview()" class="hidden py-3 px-5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold transition-colors">
+                    <button type="button" id="previewModalEditBtn" onclick="openEditPortfolioFromPreview()" class="hidden py-3 px-5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold transition-colors cursor-pointer">
                         Edit Gambar &amp; Info
                     </button>
-                    <button type="button" onclick="closePreviewModal()" class="py-3 px-5 rounded-xl bg-ocean-800 hover:bg-ocean-700 text-sky-200 text-sm font-bold">
+                    <button type="button" onclick="closePreviewModal()" class="py-3 px-5 rounded-xl bg-ocean-800 hover:bg-ocean-700 text-sky-200 text-sm font-bold cursor-pointer">
                         Tutup
                     </button>
                 </div>
@@ -634,7 +634,7 @@
                     <h3 class="text-xl font-extrabold text-white">Panel Admin Ruang Digital</h3>
                     <p id="adminStatusBadge" class="text-xs text-sky-300 mt-0.5">Status Database: Mengecek koneksi...</p>
                 </div>
-                <button type="button" onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-ocean-800 hover:bg-red-500 text-white font-bold flex items-center justify-center transition-colors">
+                <button type="button" onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-ocean-800 hover:bg-red-500 text-white font-bold flex items-center justify-center transition-colors cursor-pointer">
                     &times;
                 </button>
             </div>
@@ -647,7 +647,7 @@
                 <form onsubmit="event.preventDefault(); handleAdminLogin();" class="space-y-3">
                     <input type="email" id="adminEmail" required placeholder="Email Admin Supabase" class="w-full px-4 py-3 rounded-xl bg-ocean-950 border border-sky-400/30 text-white text-sm">
                     <input type="password" id="adminPassword" required placeholder="Password Admin" class="w-full px-4 py-3 rounded-xl bg-ocean-950 border border-sky-400/30 text-white text-sm">
-                    <button type="submit" class="btn-ocean-primary w-full py-3 rounded-xl text-sm font-bold text-white">
+                    <button type="submit" class="btn-ocean-primary w-full py-3 rounded-xl text-sm font-bold text-white cursor-pointer">
                         Masuk ke Panel Admin
                     </button>
                 </form>
@@ -657,17 +657,17 @@
             <div id="adminDashboardSection" class="hidden pt-5 space-y-6">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div class="flex flex-wrap gap-2">
-                        <button type="button" onclick="switchAdminTab('leads')" id="tabLeadsBtn" class="px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-bold">
+                        <button type="button" onclick="switchAdminTab('leads')" id="tabLeadsBtn" class="px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-bold cursor-pointer">
                             Daftar Konsultasi Masuk
                         </button>
-                        <button type="button" onclick="switchAdminTab('managePortfolio')" id="tabManagePortfolioBtn" class="px-4 py-2 rounded-xl bg-ocean-800 text-sky-200 text-xs font-bold">
+                        <button type="button" onclick="switchAdminTab('managePortfolio')" id="tabManagePortfolioBtn" class="px-4 py-2 rounded-xl bg-ocean-800 text-sky-200 text-xs font-bold cursor-pointer">
                             Kelola &amp; Edit Foto
                         </button>
-                        <button type="button" onclick="switchAdminTab('addPortfolio')" id="tabAddPortfolioBtn" class="px-4 py-2 rounded-xl bg-ocean-800 text-sky-200 text-xs font-bold">
+                        <button type="button" onclick="switchAdminTab('addPortfolio')" id="tabAddPortfolioBtn" class="px-4 py-2 rounded-xl bg-ocean-800 text-sky-200 text-xs font-bold cursor-pointer">
                             + Tambah Foto Portofolio
                         </button>
                     </div>
-                    <button type="button" id="adminLogoutBtn" onclick="handleAdminLogout()" class="px-3 py-1.5 rounded-lg bg-red-500/20 text-red-300 border border-red-400/30 text-xs font-bold hover:bg-red-500 hover:text-white transition-colors">
+                    <button type="button" id="adminLogoutBtn" onclick="handleAdminLogout()" class="px-3 py-1.5 rounded-lg bg-red-500/20 text-red-300 border border-red-400/30 text-xs font-bold hover:bg-red-500 hover:text-white transition-colors cursor-pointer">
                         Keluar
                     </button>
                 </div>
@@ -696,7 +696,7 @@
                     <div id="editPortfolioFormWrapper" class="hidden p-5 rounded-2xl bg-ocean-950/90 border border-sky-400/40 space-y-4">
                         <div class="flex items-center justify-between">
                             <h4 class="text-sm font-extrabold text-sky-300">Edit Gambar &amp; Detail Proyek</h4>
-                            <button type="button" onclick="cancelEditPortfolio()" class="text-xs text-sky-300 hover:text-white">Batal Edit</button>
+                            <button type="button" onclick="cancelEditPortfolio()" class="text-xs text-sky-300 hover:text-white cursor-pointer">Batal Edit</button>
                         </div>
                         <form onsubmit="event.preventDefault(); handleUpdatePortfolio();" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <input type="hidden" id="editPortId">
@@ -737,10 +737,10 @@
                                 <textarea id="editPortDesc" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-ocean-900 border border-sky-400/30 text-white text-sm"></textarea>
                             </div>
                             <div class="sm:col-span-2 flex gap-3">
-                                <button type="submit" id="saveEditPortBtn" class="btn-ocean-primary flex-1 py-3 rounded-xl text-sm font-bold text-white">
+                                <button type="submit" id="saveEditPortBtn" class="btn-ocean-primary flex-1 py-3 rounded-xl text-sm font-bold text-white cursor-pointer">
                                     Simpan Perubahan Gambar &amp; Info
                                 </button>
-                                <button type="button" onclick="cancelEditPortfolio()" class="px-5 py-3 rounded-xl bg-ocean-800 text-sky-200 text-sm font-bold">
+                                <button type="button" onclick="cancelEditPortfolio()" class="px-5 py-3 rounded-xl bg-ocean-800 text-sky-200 text-sm font-bold cursor-pointer">
                                     Batal
                                 </button>
                             </div>
@@ -792,7 +792,7 @@
                             <textarea id="newPortDesc" rows="2" required placeholder="Jelaskan kegunaan aplikasi ini..." class="w-full px-3.5 py-2.5 rounded-xl bg-ocean-950 border border-sky-400/30 text-white text-sm"></textarea>
                         </div>
                         <div class="sm:col-span-2">
-                            <button type="submit" id="saveNewPortBtn" class="btn-ocean-primary w-full py-3 rounded-xl text-sm font-bold text-white">
+                            <button type="submit" id="saveNewPortBtn" class="btn-ocean-primary w-full py-3 rounded-xl text-sm font-bold text-white cursor-pointer">
                                 Simpan &amp; Tampilkan di Galeri
                             </button>
                         </div>
@@ -918,16 +918,177 @@
         // 3. INISIALISASI HALAMAN & PAGINATION ANTI-LAG
         // ====================================================================
         document.addEventListener('DOMContentLoaded', async function() {
-            document.getElementById('currentYear').textContent = new Date().getFullYear();
-            if (isSupabaseReady && supabaseClient) {
-                const { data } = await supabaseClient.auth.getSession();
-                isAdminAuthenticated = !!(data && data.session);
-            } else {
-                isAdminAuthenticated = true;
+            const yearEl = document.getElementById('currentYear');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
             }
+
+            try {
+                if (isSupabaseReady && supabaseClient) {
+                    const { data } = await supabaseClient.auth.getSession();
+                    isAdminAuthenticated = !!(data && data.session);
+                } else {
+                    isAdminAuthenticated = true;
+                }
+            } catch (err) {
+                console.warn('Pengecekan sesi admin dilewati:', err.message);
+            }
+
             fetchPortfolios(true);
         });
-// ... existing code ... -->
+
+        async function fetchPortfolios(resetList) {
+            if (resetList) {
+                currentOffset = 0;
+                portfolioItems = [];
+            }
+
+            const loadMoreBtn = document.getElementById('loadMoreWrapper');
+
+            // Jika belum terkoneksi Supabase, gunakan data foto siap pakai
+            if (!isSupabaseReady || !supabaseClient) {
+                const filtered = currentCategory === 'Semua'
+                    ? INITIAL_PORTFOLIOS
+                    : INITIAL_PORTFOLIOS.filter(function(item) { return item.category === currentCategory; });
+
+                portfolioItems = filtered.slice(0, currentOffset + PAGE_LIMIT);
+                renderPortfolioGrid(portfolioItems);
+
+                if (loadMoreBtn) {
+                    if (filtered.length > portfolioItems.length) {
+                        loadMoreBtn.classList.remove('hidden');
+                    } else {
+                        loadMoreBtn.classList.add('hidden');
+                    }
+                }
+                return;
+            }
+
+            // Query Supabase dengan Pagination (.range) dan Filter (.eq)
+            try {
+                let query = supabaseClient
+                    .from('portfolios')
+                    .select('id, title, category, description, image_url, tech_stack, created_at')
+                    .order('created_at', { ascending: false })
+                    .range(currentOffset, currentOffset + PAGE_LIMIT - 1);
+
+                if (currentCategory !== 'Semua') {
+                    query = query.eq('category', currentCategory);
+                }
+
+                const { data, error } = await query;
+
+                if (error) {
+                    throw error;
+                }
+
+                if (data && data.length > 0) {
+                    portfolioItems = resetList ? data : portfolioItems.concat(data);
+                    renderPortfolioGrid(portfolioItems);
+                    if (loadMoreBtn) {
+                        if (data.length === PAGE_LIMIT) {
+                            loadMoreBtn.classList.remove('hidden');
+                        } else {
+                            loadMoreBtn.classList.add('hidden');
+                        }
+                    }
+                } else if (resetList) {
+                    // Fallback jika tabel Supabase belum diisi
+                    const fallbackFiltered = currentCategory === 'Semua'
+                        ? INITIAL_PORTFOLIOS
+                        : INITIAL_PORTFOLIOS.filter(function(item) { return item.category === currentCategory; });
+                    portfolioItems = fallbackFiltered;
+                    renderPortfolioGrid(portfolioItems);
+                    if (loadMoreBtn) loadMoreBtn.classList.add('hidden');
+                }
+            } catch (err) {
+                console.warn('Menggunakan data cadangan portofolio:', err.message);
+                const fallbackFiltered = currentCategory === 'Semua'
+                    ? INITIAL_PORTFOLIOS
+                    : INITIAL_PORTFOLIOS.filter(function(item) { return item.category === currentCategory; });
+                portfolioItems = fallbackFiltered;
+                renderPortfolioGrid(portfolioItems);
+                if (loadMoreBtn) loadMoreBtn.classList.add('hidden');
+            }
+        }
+
+        function filterPortfolios(category, btnEl) {
+            currentCategory = category;
+
+            // Update status aktif tombol filter
+            const buttons = document.querySelectorAll('.filter-btn');
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].className = 'filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-ocean-800/80 text-sky-200 hover:bg-ocean-700 border border-sky-400/20 transition-all cursor-pointer';
+            }
+            if (btnEl) {
+                btnEl.className = 'filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-sky-500 text-white shadow-lg shadow-sky-500/30 transition-all cursor-pointer';
+            }
+
+            fetchPortfolios(true);
+        }
+
+        function loadMorePortfolios() {
+            currentOffset += PAGE_LIMIT;
+            fetchPortfolios(false);
+        }
+
+        // ====================================================================
+        // 4. SAFE DOM RENDERING (STRING CONCATENATION KLASIK - TANPA BACKTICK)
+        // ====================================================================
+        function escapeHtml(text) {
+            if (!text) return '';
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function renderPortfolioGrid(items) {
+            const grid = document.getElementById('portfolioGrid');
+            if (!grid) return;
+
+            if (!items || items.length === 0) {
+                grid.innerHTML = '<div class="col-span-full text-center py-12 text-sky-200/70">Belum ada contoh proyek pada kategori ini.</div>';
+                return;
+            }
+
+            let html = '';
+            for (let i = 0; i < items.length; i++) {
+                const item = items[i];
+                const safeTitle = escapeHtml(item.title);
+                const safeCat = escapeHtml(item.category);
+                const safeDesc = escapeHtml(item.description);
+                const safeTech = escapeHtml(item.tech_stack || 'Siap Pakai • Responsif');
+                const safeImg = escapeHtml(item.image_url);
+                const waMessage = encodeURIComponent('Halo Ruang Digital, saya tertarik membuat aplikasi/website seperti "' + item.title + '". Boleh info biayanya?');
+                const waLink = 'https://wa.me/' + WA_ADMIN_NUMBER + '?text=' + waMessage;
+
+                html += '<div class="ocean-card rounded-2xl overflow-hidden flex flex-col group">';
+                html += '  <div class="relative h-52 overflow-hidden cursor-pointer bg-ocean-950" onclick="openPreviewModal(' + i + ')">';
+                html += '    <img src="' + safeImg + '" alt="' + safeTitle + '" onerror="this.src=\'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80\'" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">';
+                html += '    <div class="absolute inset-0 bg-gradient-to-t from-ocean-950 via-ocean-950/20 to-transparent opacity-80"></div>';
+                html += '    <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-sky-600/90 backdrop-blur-sm text-white text-xs font-bold shadow">' + safeCat + '</span>';
+                html += '    <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-ocean-950/80 text-sky-300 text-[11px] font-semibold border border-sky-400/30">Klik Perbesar Foto</span>';
+                html += '  </div>';
+                html += '  <div class="p-5 flex-1 flex flex-col justify-between space-y-4">';
+                html += '    <div class="space-y-2">';
+                html += '      <p class="text-[11px] font-semibold text-sky-400">' + safeTech + '</p>';
+                html += '      <h3 class="text-lg font-bold text-white leading-snug">' + safeTitle + '</h3>';
+                html += '      <p class="text-xs sm:text-sm text-sky-100/75 leading-relaxed">' + safeDesc + '</p>';
+                html += '    </div>';
+                html += '    <div class="pt-2 flex items-center gap-2">';
+                html += '      <button type="button" onclick="openPreviewModal(' + i + ')" class="flex-1 py-2.5 px-3 rounded-xl bg-ocean-800 hover:bg-ocean-700 text-sky-200 border border-sky-400/25 text-xs font-bold transition-colors cursor-pointer">Detail Foto</button>';
+                html += '      <a href="' + waLink + '" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl btn-wa text-white text-xs font-bold text-center">Pesan via WA</a>';
+                html += '    </div>';
+                html += '  </div>';
+                html += '</div>';
+            }
+
+            grid.innerHTML = html;
+        }
+
         // ====================================================================
         // 5. MODAL PREVIEW FOTO FULL-SCREEN
         // ====================================================================
@@ -946,10 +1107,12 @@
             document.getElementById('previewModalWaBtn').href = 'https://wa.me/' + WA_ADMIN_NUMBER + '?text=' + waText;
 
             const editBtn = document.getElementById('previewModalEditBtn');
-            if (isAdminAuthenticated) {
-                editBtn.classList.remove('hidden');
-            } else {
-                editBtn.classList.add('hidden');
+            if (editBtn) {
+                if (isAdminAuthenticated) {
+                    editBtn.classList.remove('hidden');
+                } else {
+                    editBtn.classList.add('hidden');
+                }
             }
 
             const modal = document.getElementById('previewModal');
@@ -967,7 +1130,74 @@
         }
 
         function closePreviewModal() {
-// ... existing code ... -->
+            const modal = document.getElementById('previewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ====================================================================
+        // 6. FORM KONSULTASI (OPTIMISTIC UI + SUPABASE + DIRECT WHATSAPP)
+        // ====================================================================
+        function generateTicketCode() {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            const rand = String(Math.floor(1000 + Math.random() * 9000));
+            return 'RD-' + yyyy + mm + dd + '-' + rand;
+        }
+
+        async function handleInquirySubmit() {
+            const clientName = String(document.getElementById('clientName').value || '').trim();
+            const clientWa = String(document.getElementById('clientWa').value || '').trim();
+            const serviceType = String(document.getElementById('serviceType').value || '').trim();
+            const projectNotes = String(document.getElementById('projectNotes').value || '').trim();
+
+            if (!clientName || !clientWa) {
+                showToast('Data Belum Lengkap', 'Harap isi Nama dan Nomor WhatsApp Anda.', true);
+                return;
+            }
+
+            const ticketCode = generateTicketCode();
+            const newRecord = {
+                ticket_code: ticketCode,
+                client_name: clientName,
+                whatsapp_number: clientWa,
+                service_type: serviceType,
+                project_notes: projectNotes || '-',
+                status: 'Baru'
+            };
+
+            // Optimistic UI: Simpan lokal seketika & tampilkan notifikasi
+            localInquiries.unshift(newRecord);
+            showToast('Pesanan Tercatat (' + ticketCode + ')', 'Mengarahkan Anda ke WhatsApp Admin Ruang Digital...');
+
+            // Simpan ke Supabase secara asynchronous jika sudah dikonfigurasi
+            if (isSupabaseReady && supabaseClient) {
+                try {
+                    await supabaseClient.from('inquiries').insert([newRecord]);
+                } catch (err) {
+                    console.warn('Gagal menyinkronkan ke Supabase:', err.message);
+                }
+            }
+
+            // Reset Form
+            document.getElementById('inquiryForm').reset();
+
+            // Susun pesan WhatsApp otomatis ke 085719555091
+            const waText = encodeURIComponent(
+                'Halo Ruang Digital! Saya ingin konsultasi pembuatan aplikasi/web:\n\n' +
+                '• Kode Tiket: ' + ticketCode + '\n' +
+                '• Nama: ' + clientName + '\n' +
+                '• Layanan: ' + serviceType + '\n' +
+                '• Kebutuhan: ' + (projectNotes || 'Mohon info detail mulai harga 100 ribuan')
+            );
+
+            setTimeout(function() {
+                window.open('https://wa.me/' + WA_ADMIN_NUMBER + '?text=' + waText, '_blank', 'noopener,noreferrer');
+            }, 600);
+        }
+
         // ====================================================================
         // 7. PANEL ADMIN RUANG DIGITAL (KELOLA LEADS & EDIT FOTO PORTOFOLIO)
         // ====================================================================
@@ -1005,6 +1235,7 @@
 
         async function openAdminModal() {
             const modal = document.getElementById('adminModal');
+            if (!modal) return;
             modal.classList.remove('hidden');
             modal.classList.add('flex');
 
@@ -1012,39 +1243,46 @@
             const loginSec = document.getElementById('adminLoginSection');
             const dashSec = document.getElementById('adminDashboardSection');
 
-            if (!isSupabaseReady) {
+            if (!isSupabaseReady || !supabaseClient) {
                 isAdminAuthenticated = true;
-                statusBadge.textContent = 'Mode Preview Lokal (Isi SUPABASE_URL & ANON_KEY di kode untuk mode live)';
-                loginSec.classList.add('hidden');
-                dashSec.classList.remove('hidden');
+                if (statusBadge) statusBadge.textContent = 'Mode Preview Lokal (Isi SUPABASE_URL & ANON_KEY di kode untuk mode live)';
+                if (loginSec) loginSec.classList.add('hidden');
+                if (dashSec) dashSec.classList.remove('hidden');
                 renderAdminLeads(localInquiries);
                 renderAdminPortfolioList();
                 return;
             }
 
-            statusBadge.textContent = 'Terhubung ke Supabase Cloud';
-            const { data } = await supabaseClient.auth.getSession();
-            if (data && data.session) {
-                isAdminAuthenticated = true;
-                loginSec.classList.add('hidden');
-                dashSec.classList.remove('hidden');
-                fetchAdminLeads();
-                renderAdminPortfolioList();
-            } else {
+            if (statusBadge) statusBadge.textContent = 'Terhubung ke Supabase Cloud';
+            try {
+                const { data } = await supabaseClient.auth.getSession();
+                if (data && data.session) {
+                    isAdminAuthenticated = true;
+                    if (loginSec) loginSec.classList.add('hidden');
+                    if (dashSec) dashSec.classList.remove('hidden');
+                    fetchAdminLeads();
+                    renderAdminPortfolioList();
+                } else {
+                    isAdminAuthenticated = false;
+                    if (loginSec) loginSec.classList.remove('hidden');
+                    if (dashSec) dashSec.classList.add('hidden');
+                }
+            } catch (err) {
                 isAdminAuthenticated = false;
-                loginSec.classList.remove('hidden');
-                dashSec.classList.add('hidden');
+                if (loginSec) loginSec.classList.remove('hidden');
+                if (dashSec) dashSec.classList.add('hidden');
             }
         }
 
         function closeAdminModal() {
             const modal = document.getElementById('adminModal');
+            if (!modal) return;
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
 
         async function handleAdminLogin() {
-            if (!isSupabaseReady) return;
+            if (!isSupabaseReady || !supabaseClient) return;
             const email = String(document.getElementById('adminEmail').value || '').trim();
             const password = String(document.getElementById('adminPassword').value || '').trim();
 
@@ -1079,28 +1317,30 @@
             const btnManage = document.getElementById('tabManagePortfolioBtn');
             const btnAdd = document.getElementById('tabAddPortfolioBtn');
 
-            leadsTab.classList.add('hidden');
-            manageTab.classList.add('hidden');
-            addTab.classList.add('hidden');
-            btnLeads.className = 'px-4 py-2 rounded-xl bg-ocean-800 text-sky-200 text-xs font-bold';
-            btnManage.className = 'px-4 py-2 rounded-xl bg-ocean-800 text-sky-200 text-xs font-bold';
-            btnAdd.className = 'px-4 py-2 rounded-xl bg-ocean-800 text-sky-200 text-xs font-bold';
+            if (leadsTab) leadsTab.classList.add('hidden');
+            if (manageTab) manageTab.classList.add('hidden');
+            if (addTab) addTab.classList.add('hidden');
+            if (btnLeads) btnLeads.className = 'px-4 py-2 rounded-xl bg-ocean-800 text-sky-200 text-xs font-bold cursor-pointer';
+            if (btnManage) btnManage.className = 'px-4 py-2 rounded-xl bg-ocean-800 text-sky-200 text-xs font-bold cursor-pointer';
+            if (btnAdd) btnAdd.className = 'px-4 py-2 rounded-xl bg-ocean-800 text-sky-200 text-xs font-bold cursor-pointer';
 
             if (tabName === 'leads') {
-                leadsTab.classList.remove('hidden');
-                btnLeads.className = 'px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-bold';
+                if (leadsTab) leadsTab.classList.remove('hidden');
+                if (btnLeads) btnLeads.className = 'px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-bold cursor-pointer';
             } else if (tabName === 'managePortfolio') {
-                manageTab.classList.remove('hidden');
-                btnManage.className = 'px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-bold';
+                if (manageTab) manageTab.classList.remove('hidden');
+                if (btnManage) btnManage.className = 'px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-bold cursor-pointer';
                 renderAdminPortfolioList();
             } else {
-                addTab.classList.remove('hidden');
-                btnAdd.className = 'px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-bold';
+                if (addTab) addTab.classList.remove('hidden');
+                if (btnAdd) btnAdd.className = 'px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-bold cursor-pointer';
             }
         }
 
         function renderAdminPortfolioList() {
             const container = document.getElementById('adminPortfolioList');
+            if (!container) return;
+
             if (!portfolioItems || portfolioItems.length === 0) {
                 container.innerHTML = '<div class="col-span-full text-center py-6 text-sky-300/70 text-xs">Belum ada item portofolio.</div>';
                 return;
@@ -1115,8 +1355,8 @@
                 html += '    <span class="text-[10px] font-bold text-sky-400 uppercase">' + escapeHtml(item.category) + '</span>';
                 html += '    <h5 class="text-xs sm:text-sm font-bold text-white truncate">' + escapeHtml(item.title) + '</h5>';
                 html += '    <div class="mt-2 flex gap-2">';
-                html += '      <button type="button" onclick="startEditPortfolio(' + i + ')" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500 text-sky-300 hover:text-white text-[11px] font-bold transition-colors">Edit Gambar</button>';
-                html += '      <button type="button" onclick="handleDeletePortfolio(' + i + ')" class="px-2.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white text-[11px] font-bold transition-colors">Hapus</button>';
+                html += '      <button type="button" onclick="startEditPortfolio(' + i + ')" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500 text-sky-300 hover:text-white text-[11px] font-bold transition-colors cursor-pointer">Edit Gambar</button>';
+                html += '      <button type="button" onclick="handleDeletePortfolio(' + i + ')" class="px-2.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white text-[11px] font-bold transition-colors cursor-pointer">Hapus</button>';
                 html += '    </div>';
                 html += '  </div>';
                 html += '</div>';
@@ -1142,7 +1382,8 @@
         }
 
         function cancelEditPortfolio() {
-            document.getElementById('editPortfolioFormWrapper').classList.add('hidden');
+            const wrapper = document.getElementById('editPortfolioFormWrapper');
+            if (wrapper) wrapper.classList.add('hidden');
         }
 
         async function handleUpdatePortfolio() {
@@ -1228,7 +1469,45 @@
         }
 
         async function fetchAdminLeads() {
-// ... existing code ... -->
+            if (!isSupabaseReady || !supabaseClient) return;
+            const { data, error } = await supabaseClient
+                .from('inquiries')
+                .select('id, ticket_code, client_name, whatsapp_number, service_type, project_notes, status, created_at')
+                .order('created_at', { ascending: false })
+                .range(0, 19);
+
+            if (!error && data) {
+                renderAdminLeads(data);
+            }
+        }
+
+        function renderAdminLeads(rows) {
+            const tbody = document.getElementById('adminLeadsTableBody');
+            if (!tbody) return;
+
+            if (!rows || rows.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-sky-300/70">Belum ada data konsultasi masuk.</td></tr>';
+                return;
+            }
+
+            let html = '';
+            for (let i = 0; i < rows.length; i++) {
+                const r = rows[i];
+                const cleanWa = String(r.whatsapp_number || '').replace(/[^0-9]/g, '');
+                const formattedWa = cleanWa.startsWith('0') ? '62' + cleanWa.slice(1) : cleanWa;
+                const replyUrl = 'https://wa.me/' + formattedWa + '?text=' + encodeURIComponent('Halo ' + r.client_name + ', terima kasih telah menghubungi Ruang Digital terkait ' + r.service_type + '.');
+
+                html += '<tr class="hover:bg-ocean-800/40">';
+                html += '  <td class="py-3 px-2 font-mono text-xs text-sky-400">' + escapeHtml(r.ticket_code) + '</td>';
+                html += '  <td class="py-3 px-2 font-semibold">' + escapeHtml(r.client_name) + '<br><span class="text-xs text-sky-300/75">' + escapeHtml(r.whatsapp_number) + '</span></td>';
+                html += '  <td class="py-3 px-2">' + escapeHtml(r.service_type) + '</td>';
+                html += '  <td class="py-3 px-2 max-w-xs truncate">' + escapeHtml(r.project_notes) + '</td>';
+                html += '  <td class="py-3 px-2"><a href="' + replyUrl + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg btn-wa text-white text-xs font-bold inline-block">Balas WA</a></td>';
+                html += '</tr>';
+            }
+            tbody.innerHTML = html;
+        }
+
         async function handleAddPortfolio() {
             const title = String(document.getElementById('newPortTitle').value || '').trim();
             const category = String(document.getElementById('newPortCategory').value || '').trim();
@@ -1288,4 +1567,36 @@
                 saveBtn.textContent = 'Simpan & Tampilkan di Galeri';
             }
         }
-// ... existing code ... -->
+
+        // ====================================================================
+        // 8. CUSTOM TOAST NOTIFICATION
+        // ====================================================================
+        let toastTimeout = null;
+        function showToast(title, message, isError) {
+            const toast = document.getElementById('customToast');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            if (!toast) return;
+
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+
+            if (isError) {
+                toastIcon.textContent = '!';
+                toastIcon.className = 'w-8 h-8 rounded-xl bg-red-500/20 text-red-300 flex items-center justify-center shrink-0 font-bold';
+            } else {
+                toastIcon.textContent = '✓';
+                toastIcon.className = 'w-8 h-8 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0 font-bold';
+            }
+
+            toast.classList.remove('hidden');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(function() {
+                toast.classList.add('hidden');
+            }, 4200);
+        }
+    </script>
+</body>
+</html>
