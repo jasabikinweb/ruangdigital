@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Digital — Jasa Pembuatan Website, POS Kasir & Custom Aplikasi</title>
+    <meta name="description" content="Ruang Digital melayani jasa pembuatan website, aplikasi kasir POS, sistem inventaris, dan custom web app mulai harga 100 ribuan. Konsultasi gratis via WhatsApp.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Supabase JS SDK v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            950: '#040d1a',
+                            900: '#07172e',
+                            800: '#0b2545',
+                            700: '#133c6e',
+                            600: '#0284c7',
+                            500: '#0ea5e9',
+                            400: '#38bdf8',
+                            300: '#7dd3fc',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Palet & Latar Dominan Biru Laut (Ocean Theme) */
+        body {
+            background-color: #040d1a;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.16) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(2, 132, 199, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.12) 0%, transparent 50%);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Biru Laut */
+        .ocean-glass {
+            background: rgba(11, 37, 69, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+        }
+
+        .ocean-card {
+            background: linear-gradient(145deg, rgba(11, 37, 69, 0.78) 0%, rgba(7, 23, 46, 0.92) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .ocean-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(56, 189, 248, 0.55);
+            box-shadow: 0 18px 36px -12px rgba(2, 132, 199, 0.35);
+        }
+
+        /* Efek Glow Tombol Utama */
+        .btn-ocean-primary {
+            background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #38bdf8 100%);
+            box-shadow: 0 8px 24px -4px rgba(14, 165, 233, 0.48);
+            transition: all 0.25s ease;
+        }
+
+        .btn-ocean-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px -2px rgba(56, 189, 248, 0.65);
+            filter: brightness(1.06);
+        }
+
+        .btn-wa {
+            background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+            box-shadow: 0 8px 24px -4px rgba(34, 197, 94, 0.42);
+            transition: all 0.25s ease;
+        }
+
+        .btn-wa:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px -2px rgba(34, 197, 94, 0.6);
+            filter: brightness(1.06);
+        }
+
+        /* Animasi Floating Halus */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar Biru Laut */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040d1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #133c6e;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0ea5e9;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- ======================================================================
+         NAVBAR STICKY (SATU HALAMAN)
+    ====================================================================== -->
+    <header class="fixed top-0 inset-x-0 z-40 ocean-glass border-b border-sky-400/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo Brand -->
+                <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-blue-700 flex items-center justify-center shadow-lg shadow-sky-500/30 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight text-white">Ruang <span class="text-sky-400">Digital</span></span>
+                        <p class="text-[11px] text-sky-200/80 hidden sm:block">Solusi Web, POS Kasir &amp; Aplikasi Bisnis</p>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Satu Halaman -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-sky-100/90">
+                    <a href="#beranda" class="hover:text-sky-400 transition-colors">Beranda</a>
+                    <a href="#layanan" class="hover:text-sky-400 transition-colors">Semua Layanan</a>
+                    <a href="#portofolio" class="hover:text-sky-400 transition-colors">Contoh Web &amp; POS</a>
+                    <a href="#konsultasi" class="hover:text-sky-400 transition-colors">Konsultasi</a>
+                </nav>
+
+                <!-- Tombol Aksi Header -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <button type="button" onclick="openAdminModal()" title="Panel Admin Ruang Digital" class="p-2.5 rounded-xl bg-ocean-800/80 hover:bg-ocean-700 text-sky-300 border border-sky-400/25 transition-all focus:outline-none focus:ring-2 focus:ring-sky-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                    </button>
+                    <a href="https://wa.me/6285719555091?text=Halo%20Ruang%20Digital%2C%20saya%20tertarik%20membuat%20website%2Faplikasi.%20Boleh%20konsultasi%3F" target="_blank" rel="noopener noreferrer" class="btn-wa px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                        <span>Chat WA</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         HERO SECTION (PENAWARAN UTAMA & HIGHLIGHT MULAI 100 RIBUAN)
+    ====================================================================== -->
+    <section id="beranda" class="pt-28 pb-16 sm:pt-36 sm:pb-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Kolom Kiri: Copywriting & CTA -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Badge Promo Harga Mulai 100 Ribuan -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-300 text-xs sm:text-sm font-bold shadow-inner">
+                        <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-ping"></span>
+                        <span>Promo Spesial • Jasa Pembuatan Mulai Harga 100 Ribuan!</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-white leading-[1.15] tracking-tight">
+                        Wujudkan <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-sky-400 to-blue-400">Website, POS Kasir &amp; Aplikasi</span> Impian Bisnis Anda
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-sky-100/80 leading-relaxed max-w-2xl">
+                        Bersama <strong class="text-white">Ruang Digital</strong>, kelola usaha jadi jauh lebih rapi, modern, dan otomatis. Kami melayani pembuatan website profil usaha, toko online, aplikasi kasir (POS), sistem stok barang, hingga aplikasi custom sesuai alur bisnis Anda—<span class="text-sky-300 font-semibold">biaya fleksibel mulai 100 ribuan</span>.
+                    </p>
+
+                    <!-- Tombol CTA Utama -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                        <a href="https://wa.me/6285719555091?text=Halo%20Ruang%20Digital%2C%20saya%20mau%20tanya-tanya%20jasa%20pembuatan%20web%2Faplikasi%20mulai%20100%20ribuan." target="_blank" rel="noopener noreferrer" class="btn-wa px-7 py-4 rounded-2xl text-base font-bold text-white flex items-center justify-center gap-3">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                            <span>Konsultasi Gratis (0857-1955-5091)</span>
+                        </a>
+                        <a href="#portofolio" class="btn-ocean-primary px-7 py-4 rounded-2xl text-base font-bold text-white flex items-center justify-center gap-2">
+                            <span>Lihat Contoh Desain &amp; Web</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Highlight Keunggulan Singkat -->
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-sky-400/20">
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-sky-400">100rb-an</p>
+                            <p class="text-xs text-sky-200/75">Harga Mulai Terjangkau</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-white">Cepat &amp; Rapi</p>
+                            <p class="text-xs text-sky-200/75">Desain Modern Responsif</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-sky-400">Full Support</p>
+                            <p class="text-xs text-sky-200/75">Bantuan Setup &amp; Panduan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Visual Foto Utama Hero -->
+                <div class="lg:col-span-5">
+                    <div class="relative animate-float">
+                        <div class="absolute -inset-2 bg-gradient-to-tr from-sky-500/35 to-blue-600/25 rounded-3xl blur-xl"></div>
+                        <div class="relative ocean-card rounded-3xl overflow-hidden p-3 shadow-2xl">
+                            <img 
+                                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85" 
+                                alt="Dashboard Aplikasi & Website Modern Ruang Digital" 
+                                onerror="this.src='https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80'"
+                                class="w-full h-72 sm:h-80 object-cover rounded-2xl"
+                            >
+                            <!-- Kartu Info Mengambang di atas Foto -->
+                            <div class="mt-3 p-4 rounded-2xl bg-ocean-950/85 border border-sky-400/25 flex items-center justify-between gap-4">
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-wider font-bold text-sky-400">Semua Kebutuhan Digital</span>
+                                    <h2 class="text-sm sm:text-base font-bold text-white">Web • POS Kasir • Stok • Custom App</h2>
+                                </div>
+                                <span class="px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-extrabold whitespace-nowrap">
+                                    Mulai 100rb-an
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         SEMUA LAYANAN DALAM SATU HALAMAN (UNIFIED SERVICES GRID BERGAMBAR)
+    ====================================================================== -->
+    <section id="layanan" class="py-16 sm:py-24 border-t border-sky-400/15 bg-ocean-900/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-wider">
+                    Layanan Lengkap Ruang Digital
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+                    Semua Solusi Digital Usaha Anda dalam Satu Tempat
+                </h2>
+                <p class="text-sm sm:text-base text-sky-100/75">
+                    Tidak perlu bingung mencari vendor berbeda. Mulai dari website promosi hingga sistem kasir dan manajemen internal, semuanya kami kerjakan sesuai kebutuhan Anda dengan biaya <strong class="text-sky-300">mulai 100 ribuan</strong>.
+                </p>
+            </div>
+
+            <!-- Grid 4 Layanan Utama dengan Foto Siap Pakai -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Layanan 1: Aplikasi POS Kasir -->
+                <div class="ocean-card rounded-2xl overflow-hidden flex flex-col">
+                    <div class="relative h-44 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" 
+                            alt="Jasa Aplikasi POS Kasir" 
+                            onerror="this.src='https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=800&q=80'"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-ocean-950 via-transparent to-transparent"></div>
+                        <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-sky-600/90 text-white text-xs font-bold">
+                            POS Kasir
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-bold text-white">Aplikasi POS Kasir Toko &amp; Resto</h3>
+                            <p class="text-xs sm:text-sm text-sky-100/75 leading-relaxed">
+                                Transaksi kasir cepat, cetak struk nota, hitung kembalian otomatis, rekap penjualan harian, serta pantau omzet dari HP maupun laptop.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/6285719555091?text=Halo%20Ruang%20Digital%2C%20saya%20tertarik%20buat%20Aplikasi%20POS%20Kasir.%20Bisa%20info%20detailnya%3F" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-sky-500/20 hover:bg-sky-500 text-sky-300 hover:text-white border border-sky-400/35 text-xs font-bold text-center transition-all">
+                            Tanya POS Kasir via WA &rarr;
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Layanan 2: Website Usaha & Toko Online -->
+                <div class="ocean-card rounded-2xl overflow-hidden flex flex-col">
+                    <div class="relative h-44 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" 
+                            alt="Jasa Pembuatan Website" 
+                            onerror="this.src='https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=800&q=80'"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-ocean-950 via-transparent to-transparent"></div>
+                        <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-sky-600/90 text-white text-xs font-bold">
+                            Website Bisnis
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-bold text-white">Website Landing Page &amp; Company Profile</h3>
+                            <p class="text-xs sm:text-sm text-sky-100/75 leading-relaxed">
+                                Tingkatkan kredibilitas usaha Anda dengan website modern, katalog produk/jasa rapi, tampilan cepat di HP, dan tombol order langsung ke WA.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/6285719555091?text=Halo%20Ruang%20Digital%2C%20saya%20mau%20buat%20Website%20untuk%20usaha%20saya.%20Boleh%20konsultasi%3F" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-sky-500/20 hover:bg-sky-500 text-sky-300 hover:text-white border border-sky-400/35 text-xs font-bold text-center transition-all">
+                            Tanya Pembuatan Web via WA &rarr;
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Layanan 3: Sistem Stok, Inventaris & Keuangan -->
+                <div class="ocean-card rounded-2xl overflow-hidden flex flex-col">
+                    <div class="relative h-44 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" 
+                            alt="Sistem Stok dan Inventaris" 
+                            onerror="this.src='https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80'"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-ocean-950 via-transparent to-transparent"></div>
+                        <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-sky-600/90 text-white text-xs font-bold">
+                            Stok &amp; Keuangan
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-bold text-white">Aplikasi Inventaris Stok &amp; Pembukuan</h3>
+                            <p class="text-xs sm:text-sm text-sky-100/75 leading-relaxed">
+                                Pantau keluar-masuk barang gudang, riwayat supplier, pencatatan pemasukan &amp; pengeluaran kas agar tidak ada lagi selisih atau barang hilang.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/6285719555091?text=Halo%20Ruang%20Digital%2C%20saya%20butuh%20Aplikasi%20Stok%20%26%20Pembukuan.%20Bisa%20diskusi%3F" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-sky-500/20 hover:bg-sky-500 text-sky-300 hover:text-white border border-sky-400/35 text-xs font-bold text-center transition-all">
+                            Tanya Sistem Stok via WA &rarr;
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Layanan 4: Custom Web App & Sistem Khusus -->
+                <div class="ocean-card rounded-2xl overflow-hidden flex flex-col">
+                    <div class="relative h-44 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" 
+                            alt="Custom Web App Sesuai Request" 
+                            onerror="this.src='https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80'"
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-ocean-950 via-transparent to-transparent"></div>
+                        <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-sky-600/90 text-white text-xs font-bold">
+                            Custom Web App
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-bold text-white">Custom Aplikasi Sesuai Kebutuhan</h3>
+                            <p class="text-xs sm:text-sm text-sky-100/75 leading-relaxed">
+                                Punya ide sistem khusus seperti aplikasi booking, manajemen tagihan/iuran, absensi karyawan, atau portal sekolah? Kami buatkan sesuai request!
+                            </p>
+                        </div>
+                        <a href="https://wa.me/6285719555091?text=Halo%20Ruang%20Digital%2C%20saya%20punya%20ide%20Custom%20Aplikasi%20khusus.%20Bisa%20konsultasi%3F" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-sky-500/20 hover:bg-sky-500 text-sky-300 hover:text-white border border-sky-400/35 text-xs font-bold text-center transition-all">
+                            Konsultasi Custom App &rarr;
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Banner Highlight Harga Mulai 100 Ribuan (Tanpa Tabel Harga Rumit) -->
+            <div class="mt-12 rounded-3xl bg-gradient-to-r from-ocean-800 via-sky-900 to-ocean-800 border border-sky-400/40 p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 w-56 h-56 bg-sky-400/15 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="relative flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
+                    <div class="space-y-2 max-w-2xl">
+                        <div class="inline-block px-3 py-1 rounded-lg bg-sky-400/20 text-sky-300 text-xs font-extrabold uppercase tracking-wider">
+                            Biaya Ramah UMKM &amp; Pebisnis
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white">
+                            Buat Website &amp; Aplikasi <span class="text-sky-300 underline decoration-sky-400/60 underline-offset-4">Mulai Harga 100 Ribuan!</span>
+                        </h3>
+                        <p class="text-sm sm:text-base text-sky-100/85">
+                            Biaya menyesuaikan fitur dan tingkat kebutuhan Anda—tanpa biaya tersembunyi. Ceritakan dulu kebutuhan usaha Anda kepada tim <strong>Ruang Digital</strong>, kami carikan solusi terbaiknya.
+                        </p>
+                    </div>
+                    <div class="shrink-0">
+                        <a href="https://wa.me/6285719555091?text=Halo%20Ruang%20Digital%2C%20saya%20mau%20tanya%20promo%20pembuatan%20web%2Faplikasi%20mulai%20100%20ribuan." target="_blank" rel="noopener noreferrer" class="btn-wa px-7 py-4 rounded-2xl text-sm sm:text-base font-bold text-white inline-flex items-center gap-2.5">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                            <span>Chat WhatsApp Sekarang</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         GALERI CONTOH DESAIN WEB & APLIKASI (FOTO NYATA + SUPABASE)
+    ====================================================================== -->
+    <section id="portofolio" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div class="space-y-2">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-wider">
+                        Galeri Contoh Proyek
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+                        Contoh Tampilan Web &amp; Aplikasi Siap Pakai
+                    </h2>
+                    <p class="text-sm sm:text-base text-sky-100/75 max-w-2xl">
+                        Klik pada foto untuk memperbesar tampilan atau langsung pesan konsep serupa melalui WhatsApp.
+                    </p>
+                </div>
+
+                <!-- Filter Kategori Instan di Satu Halaman -->
+                <div class="flex flex-wrap gap-2" id="filterButtons">
+                    <button type="button" onclick="filterPortfolios('Semua', this)" class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-sky-500 text-white shadow-lg shadow-sky-500/30 transition-all">
+                        Semua
+                    </button>
+                    <button type="button" onclick="filterPortfolios('POS Kasir', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-ocean-800/80 text-sky-200 hover:bg-ocean-700 border border-sky-400/20 transition-all">
+                        POS Kasir
+                    </button>
+                    <button type="button" onclick="filterPortfolios('Website', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-ocean-800/80 text-sky-200 hover:bg-ocean-700 border border-sky-400/20 transition-all">
+                        Website
+                    </button>
+                    <button type="button" onclick="filterPortfolios('Custom App', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-ocean-800/80 text-sky-200 hover:bg-ocean-700 border border-sky-400/20 transition-all">
+                        Custom App
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Portofolio (Diisi Dinamis via JS + Supabase / Fallback Foto Siap Pakai) -->
+            <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Skeleton Loading Awal -->
+                <div class="ocean-card rounded-2xl p-4 animate-pulse space-y-4">
+                    <div class="h-48 bg-ocean-800 rounded-xl"></div>
+                    <div class="h-5 bg-ocean-800 rounded w-3/4"></div>
+                    <div class="h-4 bg-ocean-800 rounded w-full"></div>
+                </div>
+                <div class="ocean-card rounded-2xl p-4 animate-pulse space-y-4">
+                    <div class="h-48 bg-ocean-800 rounded-xl"></div>
+                    <div class="h-5 bg-ocean-800 rounded w-3/4"></div>
+                    <div class="h-4 bg-ocean-800 rounded w-full"></div>
+                </div>
+                <div class="ocean-card rounded-2xl p-4 animate-pulse space-y-4">
+                    <div class="h-48 bg-ocean-800 rounded-xl"></div>
+                    <div class="h-5 bg-ocean-800 rounded w-3/4"></div>
+                    <div class="h-4 bg-ocean-800 rounded w-full"></div>
+                </div>
+            </div>
+
+            <!-- Tombol Muat Lebih Banyak (Pagination Anti-Lag) -->
+            <div id="loadMoreWrapper" class="mt-10 text-center hidden">
+                <button type="button" onclick="loadMorePortfolios()" class="px-6 py-3 rounded-xl bg-ocean-800 hover:bg-ocean-700 text-sky-300 border border-sky-400/30 text-sm font-bold transition-all">
+                    Muat Contoh Lainnya
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         FORM KONSULTASI CEPAT & PEMESANAN (SIMPAN KE SUPABASE + LANJUT WA)
+    ====================================================================== -->
+    <section id="konsultasi" class="py-16 sm:py-24 border-t border-sky-400/15 bg-ocean-900/40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Kiri: Informasi Kontak & Alur Pemesanan -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-wider">
+                        Mulai Sekarang
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+                        Konsultasikan Kebutuhan Web atau Aplikasi Anda
+                    </h2>
+                    <p class="text-sm sm:text-base text-sky-100/80 leading-relaxed">
+                        Isi formulir di samping untuk mencatat kebutuhan proyek Anda di sistem kami, atau langsung hubungi WhatsApp resmi <strong>Ruang Digital</strong> untuk respon cepat.
+                    </p>
+
+                    <!-- Kartu Kontak WA Langsung -->
+                    <div class="ocean-card rounded-2xl p-5 space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-green-500/20 border border-green-400/40 flex items-center justify-center text-green-400 shrink-0">
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-sky-300 font-semibold">WhatsApp Admin Ruang Digital</p>
+                                <p class="text-lg font-extrabold text-white">0857-1955-5091</p>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/6285719555091?text=Halo%20Ruang%20Digital%2C%20saya%20ingin%20konsultasi%20pembuatan%20website%2Faplikasi." target="_blank" rel="noopener noreferrer" class="btn-wa w-full py-3 rounded-xl text-sm font-bold text-white flex items-center justify-center gap-2">
+                            <span>Langsung Chat via WhatsApp</span>
+                        </a>
+                    </div>
+
+                    <!-- Alur Kerja Singkat -->
+                    <div class="space-y-3 pt-2">
+                        <div class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-sky-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                            <p class="text-xs sm:text-sm text-sky-100/80"><strong class="text-white">Diskusi Kebutuhan:</strong> Sampaikan jenis web/aplikasi yang diinginkan (harga mulai 100 ribuan).</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-sky-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                            <p class="text-xs sm:text-sm text-sky-100/80"><strong class="text-white">Proses Pengerjaan:</strong> Kami bangun tampilan modern &amp; fitur sesuai kesepakatan.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-sky-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                            <p class="text-xs sm:text-sm text-sky-100/80"><strong class="text-white">Siap Pakai &amp; Online:</strong> Aplikasi langsung siap digunakan untuk operasional usaha Anda.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kanan: Form Input Konsultasi -->
+                <div class="lg:col-span-7">
+                    <div class="ocean-card rounded-3xl p-6 sm:p-8 shadow-2xl">
+                        <h3 class="text-xl font-bold text-white mb-1">Formulir Pemesanan &amp; Konsultasi</h3>
+                        <p class="text-xs text-sky-200/75 mb-6">Data Anda otomatis tercatat dan siap diteruskan ke WhatsApp kami.</p>
+
+                        <form id="inquiryForm" onsubmit="event.preventDefault(); handleInquirySubmit();" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="clientName" class="block text-xs font-semibold text-sky-200 mb-1.5">Nama Lengkap / Nama Usaha *</label>
+                                    <input type="text" id="clientName" required placeholder="Contoh: Budi — Toko Maju Jaya" class="w-full px-4 py-3 rounded-xl bg-ocean-950/90 border border-sky-400/25 text-white placeholder-sky-400/40 text-sm focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/30 transition-all">
+                                </div>
+                                <div>
+                                    <label for="clientWa" class="block text-xs font-semibold text-sky-200 mb-1.5">Nomor WhatsApp Anda *</label>
+                                    <input type="tel" id="clientWa" required placeholder="Contoh: 081234567890" class="w-full px-4 py-3 rounded-xl bg-ocean-950/90 border border-sky-400/25 text-white placeholder-sky-400/40 text-sm focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/30 transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="serviceType" class="block text-xs font-semibold text-sky-200 mb-1.5">Jenis Jasa yang Dibutuhkan *</label>
+                                <select id="serviceType" class="w-full px-4 py-3 rounded-xl bg-ocean-950/90 border border-sky-400/25 text-white text-sm focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/30 transition-all">
+                                    <option value="Aplikasi POS Kasir">Aplikasi POS Kasir (Toko / Resto / Cafe)</option>
+                                    <option value="Website Usaha / Landing Page">Website Usaha / Landing Page / Toko Online</option>
+                                    <option value="Sistem Inventaris & Keuangan">Sistem Inventaris Stok &amp; Pembukuan Keuangan</option>
+                                    <option value="Custom Web App">Custom Web App / Aplikasi Sesuai Request</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="projectNotes" class="block text-xs font-semibold text-sky-200 mb-1.5">Ceritakan Singkat Kebutuhan Anda</label>
+                                <textarea id="projectNotes" rows="3" placeholder="Contoh: Saya butuh aplikasi kasir simpel untuk warung kopi yang bisa cetak struk dan laporan harian..." class="w-full px-4 py-3 rounded-xl bg-ocean-950/90 border border-sky-400/25 text-white placeholder-sky-400/40 text-sm focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/30 transition-all"></textarea>
+                            </div>
+
+                            <button type="submit" id="submitInquiryBtn" class="btn-ocean-primary w-full py-4 rounded-xl text-sm sm:text-base font-extrabold text-white flex items-center justify-center gap-2 cursor-pointer">
+                                <span>Kirim &amp; Lanjut ke WhatsApp</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         FOOTER
+    ====================================================================== -->
+    <footer class="py-10 border-t border-sky-400/15 bg-ocean-950 text-center sm:text-left">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <span class="text-lg font-extrabold text-white">Ruang <span class="text-sky-400">Digital</span></span>
+                <p class="text-xs text-sky-200/65 mt-1">Jasa Pembuatan Website, POS Kasir &amp; Custom Aplikasi • Mulai Harga 100 Ribuan</p>
+            </div>
+            <div class="text-xs text-sky-200/65">
+                &copy; <span id="currentYear"></span> Ruang Digital. WhatsApp: <a href="https://wa.me/6285719555091" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline font-semibold">0857-1955-5091</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================================================================
+         FLOATING WHATSAPP BUTTON (POJOK KANAN BAWAH)
+    ====================================================================== -->
+    <a href="https://wa.me/6285719555091?text=Halo%20Ruang%20Digital%2C%20saya%20tertarik%20jasa%20pembuatan%20web%2Faplikasi%20mulai%20100%20ribuan." target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp Ruang Digital" class="fixed bottom-5 right-5 z-40 btn-wa px-4 py-3.5 rounded-full text-white font-bold text-sm flex items-center gap-2.5 shadow-2xl">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        <span class="hidden sm:inline">Chat WA 0857-1955-5091</span>
+    </a>
+
+    <!-- ======================================================================
+         MODAL PREVIEW FOTO PORTOFOLIO (LIGHTBOX FULL VIEW)
+    ====================================================================== -->
+    <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ocean-950/85 backdrop-blur-md">
+        <div class="ocean-card max-w-3xl w-full rounded-3xl overflow-hidden shadow-2xl border border-sky-400/40">
+            <div class="relative bg-ocean-950">
+                <img id="previewModalImg" src="" alt="Preview Proyek Ruang Digital" class="w-full max-h-[60vh] object-cover">
+                <button type="button" onclick="closePreviewModal()" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-ocean-950/80 hover:bg-red-500 text-white flex items-center justify-center border border-white/20 transition-colors">
+                    &times;
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span id="previewModalCategory" class="px-3 py-1 rounded-lg bg-sky-500/20 text-sky-300 text-xs font-bold">Kategori</span>
+                    <span id="previewModalTech" class="text-xs text-sky-200/70">Tech Stack</span>
+                </div>
+                <h3 id="previewModalTitle" class="text-xl sm:text-2xl font-extrabold text-white">Judul Proyek</h3>
+                <p id="previewModalDesc" class="text-sm text-sky-100/80 leading-relaxed">Deskripsi proyek...</p>
+                <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                    <a id="previewModalWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa flex-1 py-3 px-5 rounded-xl text-sm font-bold text-white text-center">
+                        Pesan Konsep Seperti Ini via WA
+                    </a>
+                    <button type="button" onclick="closePreviewModal()" class="py-3 px-5 rounded-xl bg-ocean-800 hover:bg-ocean-700 text-sky-200 text-sm font-bold">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         MODAL ADMIN RUANG DIGITAL (KELOLA PORTOFOLIO & LEADS SUPABASE)
+    ====================================================================== -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ocean-950/85 backdrop-blur-md overflow-y-auto">
+        <div class="ocean-card max-w-4xl w-full rounded-3xl p-6 sm:p-8 shadow-2xl border border-sky-400/40 my-8">
+            <div class="flex items-center justify-between pb-4 border-b border-sky-400/20">
+                <div>
+                    <h3 class="text-xl font-extrabold text-white">Panel Admin Ruang Digital</h3>
+                    <p id="adminStatusBadge" class="text-xs text-sky-300 mt-0.5">Status Database: Mengecek koneksi...</p>
+                </div>
+                <button type="button" onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-ocean-800 hover:bg-red-500 text-white font-bold flex items-center justify-center transition-colors">
+                    &times;
+                </button>
+            </div>
+
+            <!-- Form Login Admin (Jika menggunakan Supabase Auth) -->
+            <div id="adminLoginSection" class="py-6 max-w-md mx-auto space-y-4">
+                <p class="text-xs sm:text-sm text-sky-100/80 text-center">
+                    Masuk menggunakan akun Admin Supabase Anda untuk menambah contoh portofolio bergambar dan melihat daftar konsultasi klien.
+                </p>
+                <form onsubmit="event.preventDefault(); handleAdminLogin();" class="space-y-3">
+                    <input type="email" id="adminEmail" required placeholder="Email Admin Supabase" class="w-full px-4 py-3 rounded-xl bg-ocean-950 border border-sky-400/30 text-white text-sm">
+                    <input type="password" id="adminPassword" required placeholder="Password Admin" class="w-full px-4 py-3 rounded-xl bg-ocean-950 border border-sky-400/30 text-white text-sm">
+                    <button type="submit" class="btn-ocean-primary w-full py-3 rounded-xl text-sm font-bold text-white">
+                        Masuk ke Panel Admin
+                    </button>
+                </form>
+            </div>
+
+            <!-- Dashboard Admin (Setelah Login / Mode Demo) -->
+            <div id="adminDashboardSection" class="hidden pt-5 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex gap-2">
+                        <button type="button" onclick="switchAdminTab('leads')" id="tabLeadsBtn" class="px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-bold">
+                            Daftar Konsultasi Masuk
+                        </button>
+                        <button type="button" onclick="switchAdminTab('addPortfolio')" id="tabAddPortfolioBtn" class="px-4 py-2 rounded-xl bg-ocean-800 text-sky-200 text-xs font-bold">
+                            + Tambah Foto Portofolio
+                        </button>
+                    </div>
+                    <button type="button" id="adminLogoutBtn" onclick="handleAdminLogout()" class="px-3 py-1.5 rounded-lg bg-red-500/20 text-red-300 border border-red-400/30 text-xs font-bold hover:bg-red-500 hover:text-white transition-colors">
+                        Keluar
+                    </button>
+                </div>
+
+                <!-- Tab 1: Daftar Leads Konsultasi -->
+                <div id="adminLeadsTab" class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="border-b border-sky-400/25 text-sky-300">
+                                <th class="py-3 px-2">Tiket</th>
+                                <th class="py-3 px-2">Klien</th>
+                                <th class="py-3 px-2">Layanan</th>
+                                <th class="py-3 px-2">Catatan</th>
+                                <th class="py-3 px-2">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminLeadsTableBody" class="divide-y divide-sky-400/15 text-sky-100">
+                            <tr><td colspan="5" class="py-4 text-center text-sky-300/70">Belum ada data konsultasi.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Tab 2: Tambah Portofolio Baru -->
+                <div id="adminAddPortfolioTab" class="hidden">
+                    <form onsubmit="event.preventDefault(); handleAddPortfolio();" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-sky-200 mb-1">Judul Aplikasi / Website *</label>
+                            <input type="text" id="newPortTitle" required placeholder="Contoh: POS Kasir Bengkel Motor" class="w-full px-3.5 py-2.5 rounded-xl bg-ocean-950 border border-sky-400/30 text-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-sky-200 mb-1">Kategori *</label>
+                            <select id="newPortCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-ocean-950 border border-sky-400/30 text-white text-sm">
+                                <option value="POS Kasir">POS Kasir</option>
+                                <option value="Website">Website</option>
+                                <option value="Custom App">Custom App</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-sky-200 mb-1">URL Foto / Screenshot Tampilan *</label>
+                            <input type="url" id="newPortImage" required placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-ocean-950 border border-sky-400/30 text-white text-sm">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-sky-200 mb-1">Fitur Utama (Tech Stack)</label>
+                            <input type="text" id="newPortTech" placeholder="Contoh: POS Kasir • Cetak Struk • Laporan Stok" class="w-full px-3.5 py-2.5 rounded-xl bg-ocean-950 border border-sky-400/30 text-white text-sm">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-sky-200 mb-1">Deskripsi Singkat *</label>
+                            <textarea id="newPortDesc" rows="2" required placeholder="Jelaskan kegunaan aplikasi ini..." class="w-full px-3.5 py-2.5 rounded-xl bg-ocean-950 border border-sky-400/30 text-white text-sm"></textarea>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <button type="submit" class="btn-ocean-primary w-full py-3 rounded-xl text-sm font-bold text-white">
+                                Simpan &amp; Tampilkan di Galeri
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         CUSTOM TOAST NOTIFICATION (PENGGANTI ALERT BROWSER)
+    ====================================================================== -->
+    <div id="customToast" class="fixed top-24 right-5 z-50 hidden max-w-sm ocean-glass border border-sky-400/50 rounded-2xl p-4 shadow-2xl transition-all">
+        <div class="flex items-start gap-3">
+            <div id="toastIcon" class="w-8 h-8 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0 font-bold">
+                ✓
+            </div>
+            <div class="flex-1">
+                <h4 id="toastTitle" class="text-sm font-bold text-white">Notifikasi</h4>
+                <p id="toastMessage" class="text-xs text-sky-100/85 mt-0.5 leading-relaxed">Pesan berhasil diproses.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         JAVASCRIPT LOGIKA APLIKASI, SUPABASE SYNC & ANTI-LAG SYSTEM
+    ====================================================================== -->
+    <script>
+        // ====================================================================
+        // 1. KONFIGURASI SUPABASE & WHATSAPP RUANG DIGITAL
+        // Silakan isi SUPABASE_URL dan SUPABASE_ANON_KEY dari Project Settings
+        // -> API di Dashboard Supabase Anda sebelum deploy ke GitHub.
+        // ====================================================================
+        const SUPABASE_CONFIG = {
+            URL: 'https://ecbjuizwasgnlnewyqrd.supabase.co',
+            ANON_KEY: 'sb_publishable_S7uW_3iJvUVqIUnUrgSL5g_JNdtFD_2'
+        };
+
+        const WA_ADMIN_NUMBER = '6285719555091';
+
+        // Inisialisasi Klien Supabase secara aman (Fallback ke Demo Mode jika belum diisi)
+        let supabaseClient = null;
+        let isSupabaseReady = false;
+
+        try {
+            if (
+                typeof window.supabase !== 'undefined' &&
+                SUPABASE_CONFIG.URL.startsWith('https://') &&
+                SUPABASE_CONFIG.ANON_KEY.length > 20
+            ) {
+                supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.URL, SUPABASE_CONFIG.ANON_KEY);
+                isSupabaseReady = true;
+            }
+        } catch (err) {
+            console.warn('Menjalankan mode preview lokal:', err.message);
+        }
+
+        // ====================================================================
+        // 2. DATA FOTO SIAP PAKAI (FALLBACK & INITIAL SHOWCASE)
+        // Memastikan landing page langsung tampil penuh dengan foto nyata
+        // ====================================================================
+        const INITIAL_PORTFOLIOS = [
+            {
+                id: 'demo-1',
+                title: 'Sistem Kasir POS Retail & Minimarket',
+                category: 'POS Kasir',
+                description: 'Aplikasi kasir modern lengkap dengan scan barcode, manajemen stok otomatis, cetak struk thermal, serta laporan laba rugi harian real-time.',
+                image_url: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80',
+                tech_stack: 'POS Kasir • Barcode • Laporan Keuangan'
+            },
+            {
+                id: 'demo-2',
+                title: 'Website Company Profile & Katalog Bisnis',
+                category: 'Website',
+                description: 'Tampilan website perusahaan yang elegan, responsif di semua perangkat, SEO-friendly, dan terhubung langsung ke WhatsApp untuk meningkatkan kepercayaan klien.',
+                image_url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80',
+                tech_stack: 'Company Profile • SEO • Mobile Friendly'
+            },
+            {
+                id: 'demo-3',
+                title: 'Aplikasi POS Resto, Cafe & Manajemen Meja',
+                category: 'POS Kasir',
+                description: 'Sistem pemesanan cepat untuk kafe dan restoran dengan fitur split bill, kirim pesanan langsung ke dapur, serta rekap omzet per shift kasir.',
+                image_url: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80',
+                tech_stack: 'POS Resto • Order Dapur • Multi Kasir'
+            },
+            {
+                id: 'demo-4',
+                title: 'Sistem Inventaris Gudang & Arus Kas',
+                category: 'Custom App',
+                description: 'Aplikasi monitoring keluar-masuk barang gudang, peringatan stok menipis otomatis, serta pencatatan kas masuk dan kas keluar berbasis cloud.',
+                image_url: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
+                tech_stack: 'Inventaris Stok • Arus Kas • Cloud Sync'
+            },
+            {
+                id: 'demo-5',
+                title: 'Toko Online & Katalog Order WhatsApp',
+                category: 'Website',
+                description: 'Website toko online praktis di mana pelanggan bisa memilih produk ke keranjang dan otomatis mengirimkan rincian pesanan ke WhatsApp admin.',
+                image_url: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=80',
+                tech_stack: 'E-Commerce • Checkout WA • Katalog Produk'
+            },
+            {
+                id: 'demo-6',
+                title: 'Aplikasi Manajemen Tagihan & Pelanggan',
+                category: 'Custom App',
+                description: 'Web app khusus untuk mencatat data pelanggan, jadwal jatuh tempo tagihan bulanan, riwayat pembayaran, dan kwitansi digital siap kirim.',
+                image_url: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=900&q=80',
+                tech_stack: 'Custom Web App • Database Pelanggan • Kwitansi'
+            }
+        ];
+
+        // State Aplikasi
+        let portfolioItems = [];
+        let localInquiries = [];
+        let currentCategory = 'Semua';
+        let currentOffset = 0;
+        const PAGE_LIMIT = 6;
+
+        // ====================================================================
+        // 3. INISIALISASI HALAMAN & PAGINATION ANTI-LAG
+        // ====================================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            fetchPortfolios(true);
+        });
+
+        async function fetchPortfolios(reset) {
+            if (reset) {
+                currentOffset = 0;
+                portfolioItems = [];
+            }
+
+            if (isSupabaseReady && supabaseClient) {
+                try {
+                    let query = supabaseClient
+                        .from('portfolios')
+                        .select('*')
+                        .order('created_at', { ascending: false })
+                        .range(currentOffset, currentOffset + PAGE_LIMIT - 1);
+
+                    if (currentCategory !== 'Semua') {
+                        query = query.eq('category', currentCategory);
+                    }
+
+                    const { data, error } = await query;
+                    if (error) throw error;
+
+                    if (data && data.length > 0) {
+                        portfolioItems = portfolioItems.concat(data);
+                        currentOffset += data.length;
+                        renderPortfolioGrid(portfolioItems);
+                        toggleLoadMore(data.length === PAGE_LIMIT);
+                        return;
+                    } else if (reset) {
+                        // Jika tabel Supabase masih kosong, gunakan data awal siap pakai
+                        applyLocalPortfolioFilter();
+                        return;
+                    }
+                } catch (err) {
+                    console.warn('Fallback ke data lokal:', err.message);
+                    applyLocalPortfolioFilter();
+                    return;
+                }
+            } else {
+                applyLocalPortfolioFilter();
+            }
+        }
+
+        function applyLocalPortfolioFilter() {
+            if (currentCategory === 'Semua') {
+                portfolioItems = INITIAL_PORTFOLIOS.slice();
+            } else {
+                portfolioItems = INITIAL_PORTFOLIOS.filter(function(item) {
+                    return item.category === currentCategory;
+                });
+            }
+            renderPortfolioGrid(portfolioItems);
+            toggleLoadMore(false);
+        }
+
+        function filterPortfolios(category, btnEl) {
+            currentCategory = category;
+            const buttons = document.querySelectorAll('.filter-btn');
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].className = 'filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-ocean-800/80 text-sky-200 hover:bg-ocean-700 border border-sky-400/20 transition-all';
+            }
+            if (btnEl) {
+                btnEl.className = 'filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-sky-500 text-white shadow-lg shadow-sky-500/30 transition-all';
+            }
+            fetchPortfolios(true);
+        }
+
+        function loadMorePortfolios() {
+            fetchPortfolios(false);
+        }
+
+        function toggleLoadMore(show) {
+            const wrapper = document.getElementById('loadMoreWrapper');
+            if (show) {
+                wrapper.classList.remove('hidden');
+            } else {
+                wrapper.classList.add('hidden');
+            }
+        }
+
+        // ====================================================================
+        // 4. RENDER DOM PORTOFOLIO (STRING CONCATENATION KLASIK - ANTI SYNTAX ERROR)
+        // ====================================================================
+        function escapeHtml(text) {
+            if (!text) return '';
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function renderPortfolioGrid(items) {
+            const grid = document.getElementById('portfolioGrid');
+            if (!items || items.length === 0) {
+                grid.innerHTML = '<div class="col-span-full text-center py-12 text-sky-200/75">Belum ada contoh pada kategori ini.</div>';
+                return;
+            }
+
+            let html = '';
+            for (let i = 0; i < items.length; i++) {
+                const item = items[i];
+                const safeTitle = escapeHtml(item.title);
+                const safeCat = escapeHtml(item.category);
+                const safeDesc = escapeHtml(item.description);
+                const safeImg = escapeHtml(item.image_url);
+                const safeTech = escapeHtml(item.tech_stack || 'Web App • Siap Pakai');
+                const waText = encodeURIComponent('Halo Ruang Digital, saya tertarik membuat aplikasi seperti contoh "' + item.title + '". Boleh konsultasi?');
+                const waLink = 'https://wa.me/' + WA_ADMIN_NUMBER + '?text=' + waText;
+
+                html += '<div class="ocean-card rounded-2xl overflow-hidden flex flex-col group">';
+                html += '  <div class="relative h-52 overflow-hidden cursor-pointer bg-ocean-950" onclick="openPreviewModal(' + i + ')">';
+                html += '    <img src="' + safeImg + '" alt="' + safeTitle + '" onerror="this.src=\'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80\'" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">';
+                html += '    <div class="absolute inset-0 bg-gradient-to-t from-ocean-950/90 via-ocean-950/20 to-transparent"></div>';
+                html += '    <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-ocean-950/85 border border-sky-400/40 text-sky-300 text-xs font-bold">' + safeCat + '</span>';
+                html += '    <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-sky-500/90 text-white text-[11px] font-bold opacity-90 group-hover:opacity-100">Klik Perbesar</span>';
+                html += '  </div>';
+                html += '  <div class="p-5 flex-1 flex flex-col justify-between space-y-4">';
+                html += '    <div class="space-y-2">';
+                html += '      <p class="text-[11px] font-semibold text-sky-400">' + safeTech + '</p>';
+                html += '      <h3 class="text-lg font-bold text-white leading-snug">' + safeTitle + '</h3>';
+                html += '      <p class="text-xs sm:text-sm text-sky-100/75 leading-relaxed line-clamp-3">' + safeDesc + '</p>';
+                html += '    </div>';
+                html += '    <div class="pt-2 flex items-center gap-2.5">';
+                html += '      <button type="button" onclick="openPreviewModal(' + i + ')" class="flex-1 py-2.5 px-3 rounded-xl bg-ocean-800 hover:bg-ocean-700 text-sky-200 border border-sky-400/25 text-xs font-bold transition-colors">Detail Foto</button>';
+                html += '      <a href="' + waLink + '" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl btn-wa text-white text-xs font-bold text-center">Pesan Serupa</a>';
+                html += '    </div>';
+                html += '  </div>';
+                html += '</div>';
+            }
+
+            grid.innerHTML = html;
+        }
+
+        // ====================================================================
+        // 5. MODAL PREVIEW FOTO FULL-SCREEN
+        // ====================================================================
+        function openPreviewModal(index) {
+            const item = portfolioItems[index];
+            if (!item) return;
+
+            document.getElementById('previewModalImg').src = item.image_url;
+            document.getElementById('previewModalCategory').textContent = item.category;
+            document.getElementById('previewModalTech').textContent = item.tech_stack || 'Siap Pakai';
+            document.getElementById('previewModalTitle').textContent = item.title;
+            document.getElementById('previewModalDesc').textContent = item.description;
+
+            const waText = encodeURIComponent('Halo Ruang Digital, saya mau pesan pembuatan aplikasi seperti "' + item.title + '" (mulai 100 ribuan).');
+            document.getElementById('previewModalWaBtn').href = 'https://wa.me/' + WA_ADMIN_NUMBER + '?text=' + waText;
+
+            const modal = document.getElementById('previewModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePreviewModal() {
+            const modal = document.getElementById('previewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ====================================================================
+        // 6. FORM KONSULTASI (OPTIMISTIC UI + SUPABASE + DIRECT WHATSAPP)
+        // ====================================================================
+        function generateTicketCode() {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            const rand = String(Math.floor(1000 + Math.random() * 9000));
+            return 'RD-' + yyyy + mm + dd + '-' + rand;
+        }
+
+        async function handleInquirySubmit() {
+            const nameInput = document.getElementById('clientName');
+            const waInput = document.getElementById('clientWa');
+            const serviceInput = document.getElementById('serviceType');
+            const notesInput = document.getElementById('projectNotes');
+
+            const clientName = String(nameInput.value || '').trim();
+            const whatsappNumber = String(waInput.value || '').trim();
+            const serviceType = String(serviceInput.value || '').trim();
+            const projectNotes = String(notesInput.value || '').trim();
+
+            if (!clientName || !whatsappNumber) {
+                showToast('Data Belum Lengkap', 'Mohon isi nama dan nomor WhatsApp Anda terlebih dahulu.', true);
+                return;
+            }
+
+            const ticketCode = generateTicketCode();
+            const payload = {
+                ticket_code: ticketCode,
+                client_name: clientName,
+                whatsapp_number: whatsappNumber,
+                service_type: serviceType,
+                project_notes: projectNotes || '-',
+                status: 'Baru'
+            };
+
+            // Optimistic UI: Simpan lokal dan tampilkan notifikasi instan
+            localInquiries.unshift(payload);
+            showToast('Permintaan Tercatat (' + ticketCode + ')', 'Mengarahkan Anda ke WhatsApp Admin Ruang Digital...');
+
+            // Kirim asynchronous ke Supabase jika aktif
+            if (isSupabaseReady && supabaseClient) {
+                try {
+                    await supabaseClient.from('inquiries').insert([payload]);
+                } catch (err) {
+                    console.warn('Gagal sinkron ke Supabase, tetap lanjut ke WA:', err.message);
+                }
+            }
+
+            // Susun pesan WhatsApp otomatis
+            const waMessage =
+                'Halo *Ruang Digital* 👋\n' +
+                'Saya ingin konsultasi pembuatan web/aplikasi (Mulai 100 Ribuan).\n\n' +
+                '• *Kode Tiket:* ' + ticketCode + '\n' +
+                '• *Nama:* ' + clientName + '\n' +
+                '• *No. WA:* ' + whatsappNumber + '\n' +
+                '• *Layanan:* ' + serviceType + '\n' +
+                '• *Kebutuhan:* ' + (projectNotes || 'Ingin konsultasi detail fitur');
+
+            const waUrl = 'https://wa.me/' + WA_ADMIN_NUMBER + '?text=' + encodeURIComponent(waMessage);
+
+            // Reset form & buka WhatsApp
+            document.getElementById('inquiryForm').reset();
+            setTimeout(function() {
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+            }, 600);
+        }
+
+        // ====================================================================
+        // 7. PANEL ADMIN RUANG DIGITAL (KELOLA LEADS & TAMBAH FOTO PORTOFOLIO)
+        // ====================================================================
+        async function openAdminModal() {
+            const modal = document.getElementById('adminModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const statusBadge = document.getElementById('adminStatusBadge');
+            const loginSec = document.getElementById('adminLoginSection');
+            const dashSec = document.getElementById('adminDashboardSection');
+
+            if (!isSupabaseReady) {
+                statusBadge.textContent = 'Mode Preview Lokal (Isi SUPABASE_URL & ANON_KEY di kode untuk mode live)';
+                loginSec.classList.add('hidden');
+                dashSec.classList.remove('hidden');
+                renderAdminLeads(localInquiries);
+                return;
+            }
+
+            statusBadge.textContent = 'Terhubung ke Supabase Cloud';
+            const { data } = await supabaseClient.auth.getSession();
+            if (data && data.session) {
+                loginSec.classList.add('hidden');
+                dashSec.classList.remove('hidden');
+                fetchAdminLeads();
+            } else {
+                loginSec.classList.remove('hidden');
+                dashSec.classList.add('hidden');
+            }
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('adminModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function handleAdminLogin() {
+            if (!isSupabaseReady) return;
+            const email = String(document.getElementById('adminEmail').value || '').trim();
+            const password = String(document.getElementById('adminPassword').value || '').trim();
+
+            const { error } = await supabaseClient.auth.signInWithPassword({ email: email, password: password });
+            if (error) {
+                showToast('Login Gagal', error.message, true);
+                return;
+            }
+
+            showToast('Login Berhasil', 'Selamat datang kembali, Admin Ruang Digital!');
+            document.getElementById('adminLoginSection').classList.add('hidden');
+            document.getElementById('adminDashboardSection').classList.remove('hidden');
+            fetchAdminLeads();
+        }
+
+        async function handleAdminLogout() {
+            if (isSupabaseReady && supabaseClient) {
+                await supabaseClient.auth.signOut();
+            }
+            closeAdminModal();
+            showToast('Keluar', 'Sesi admin telah ditutup.');
+        }
+
+        function switchAdminTab(tabName) {
+            const leadsTab = document.getElementById('adminLeadsTab');
+            const addTab = document.getElementById('adminAddPortfolioTab');
+            const btnLeads = document.getElementById('tabLeadsBtn');
+            const btnAdd = document.getElementById('tabAddPortfolioBtn');
+
+            if (tabName === 'leads') {
+                leadsTab.classList.remove('hidden');
+                addTab.classList.add('hidden');
+                btnLeads.className = 'px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-bold';
+                btnAdd.className = 'px-4 py-2 rounded-xl bg-ocean-800 text-sky-200 text-xs font-bold';
+            } else {
+                leadsTab.classList.add('hidden');
+                addTab.classList.remove('hidden');
+                btnAdd.className = 'px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-bold';
+                btnLeads.className = 'px-4 py-2 rounded-xl bg-ocean-800 text-sky-200 text-xs font-bold';
+            }
+        }
+
+        async function fetchAdminLeads() {
+            if (!isSupabaseReady) {
+                renderAdminLeads(localInquiries);
+                return;
+            }
+            const { data, error } = await supabaseClient
+                .from('inquiries')
+                .select('*')
+                .order('created_at', { ascending: false })
+                .limit(30);
+
+            if (!error && data) {
+                renderAdminLeads(data);
+            }
+        }
+
+        function renderAdminLeads(list) {
+            const tbody = document.getElementById('adminLeadsTableBody');
+            if (!list || list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-sky-300/70">Belum ada data konsultasi masuk.</td></tr>';
+                return;
+            }
+
+            let rows = '';
+            for (let i = 0; i < list.length; i++) {
+                const row = list[i];
+                const cleanWa = String(row.whatsapp_number || '').replace(/[^0-9]/g, '');
+                const formattedWa = cleanWa.startsWith('0') ? '62' + cleanWa.slice(1) : cleanWa;
+                const replyUrl = 'https://wa.me/' + formattedWa + '?text=' + encodeURIComponent('Halo ' + row.client_name + ', kami dari Ruang Digital menindaklanjuti permintaan Anda (' + row.service_type + ').');
+
+                rows += '<tr>';
+                rows += '  <td class="py-3 px-2 font-mono text-xs text-sky-300">' + escapeHtml(row.ticket_code) + '</td>';
+                rows += '  <td class="py-3 px-2 font-bold text-white">' + escapeHtml(row.client_name) + '<br><span class="text-xs font-normal text-sky-300">' + escapeHtml(row.whatsapp_number) + '</span></td>';
+                rows += '  <td class="py-3 px-2">' + escapeHtml(row.service_type) + '</td>';
+                rows += '  <td class="py-3 px-2 text-xs text-sky-100/80">' + escapeHtml(row.project_notes) + '</td>';
+                rows += '  <td class="py-3 px-2"><a href="' + replyUrl + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg btn-wa text-white text-xs font-bold inline-block">Balas WA</a></td>';
+                rows += '</tr>';
+            }
+            tbody.innerHTML = rows;
+        }
+
+        async function handleAddPortfolio() {
+            const title = String(document.getElementById('newPortTitle').value || '').trim();
+            const category = String(document.getElementById('newPortCategory').value || '').trim();
+            const imageUrl = String(document.getElementById('newPortImage').value || '').trim();
+            const techStack = String(document.getElementById('newPortTech').value || '').trim() || 'Web App • Siap Pakai';
+            const description = String(document.getElementById('newPortDesc').value || '').trim();
+
+            const newItem = {
+                title: title,
+                category: category,
+                image_url: imageUrl,
+                tech_stack: techStack,
+                description: description
+            };
+
+            // Optimistic UI: Langsung tampilkan di galeri
+            INITIAL_PORTFOLIOS.unshift(newItem);
+            portfolioItems.unshift(newItem);
+            renderPortfolioGrid(portfolioItems);
+
+            if (isSupabaseReady && supabaseClient) {
+                const { error } = await supabaseClient.from('portfolios').insert([newItem]);
+                if (error) {
+                    showToast('Peringatan Supabase', 'Tampil lokal, namun gagal simpan ke database: ' + error.message, true);
+                    return;
+                }
+            }
+
+            document.getElementById('newPortTitle').value = '';
+            document.getElementById('newPortImage').value = '';
+            document.getElementById('newPortTech').value = '';
+            document.getElementById('newPortDesc').value = '';
+
+            showToast('Portofolio Ditambahkan', 'Contoh proyek baru langsung tampil di halaman utama!');
+            switchAdminTab('leads');
+        }
+
+        // ====================================================================
+        // 8. CUSTOM TOAST NOTIFICATION
+        // ====================================================================
+        let toastTimer = null;
+        function showToast(title, message, isError) {
+            const toast = document.getElementById('customToast');
+            const icon = document.getElementById('toastIcon');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+
+            if (isError) {
+                icon.textContent = '!';
+                icon.className = 'w-8 h-8 rounded-xl bg-red-500/20 text-red-300 flex items-center justify-center shrink-0 font-bold';
+            } else {
+                icon.textContent = '✓';
+                icon.className = 'w-8 h-8 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0 font-bold';
+            }
+
+            toast.classList.remove('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(function() {
+                toast.classList.add('hidden');
+            }, 4500);
+        }
+    </script>
+</body>
+</html>
