@@ -613,6 +613,9 @@
                     <a id="previewModalWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa flex-1 py-3 px-5 rounded-xl text-sm font-bold text-white text-center">
                         Pesan Konsep Seperti Ini via WA
                     </a>
+                    <button type="button" id="previewModalEditBtn" onclick="openEditPortfolioFromPreview()" class="hidden py-3 px-5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold transition-colors">
+                        Edit Gambar &amp; Info
+                    </button>
                     <button type="button" onclick="closePreviewModal()" class="py-3 px-5 rounded-xl bg-ocean-800 hover:bg-ocean-700 text-sky-200 text-sm font-bold">
                         Tutup
                     </button>
@@ -653,9 +656,12 @@
             <!-- Dashboard Admin (Setelah Login / Mode Demo) -->
             <div id="adminDashboardSection" class="hidden pt-5 space-y-6">
                 <div class="flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex gap-2">
+                    <div class="flex flex-wrap gap-2">
                         <button type="button" onclick="switchAdminTab('leads')" id="tabLeadsBtn" class="px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-bold">
                             Daftar Konsultasi Masuk
+                        </button>
+                        <button type="button" onclick="switchAdminTab('managePortfolio')" id="tabManagePortfolioBtn" class="px-4 py-2 rounded-xl bg-ocean-800 text-sky-200 text-xs font-bold">
+                            Kelola &amp; Edit Foto
                         </button>
                         <button type="button" onclick="switchAdminTab('addPortfolio')" id="tabAddPortfolioBtn" class="px-4 py-2 rounded-xl bg-ocean-800 text-sky-200 text-xs font-bold">
                             + Tambah Foto Portofolio
@@ -684,7 +690,70 @@
                     </table>
                 </div>
 
-                <!-- Tab 2: Tambah Portofolio Baru -->
+                <!-- Tab 2: Kelola & Edit Foto Portofolio -->
+                <div id="adminManagePortfolioTab" class="hidden space-y-5">
+                    <!-- Form Edit Portofolio (Muncul saat item dipilih untuk diedit) -->
+                    <div id="editPortfolioFormWrapper" class="hidden p-5 rounded-2xl bg-ocean-950/90 border border-sky-400/40 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-sm font-extrabold text-sky-300">Edit Gambar &amp; Detail Proyek</h4>
+                            <button type="button" onclick="cancelEditPortfolio()" class="text-xs text-sky-300 hover:text-white">Batal Edit</button>
+                        </div>
+                        <form onsubmit="event.preventDefault(); handleUpdatePortfolio();" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <input type="hidden" id="editPortId">
+                            <input type="hidden" id="editPortIndex">
+                            <div>
+                                <label class="block text-xs font-semibold text-sky-200 mb-1">Judul Aplikasi / Website *</label>
+                                <input type="text" id="editPortTitle" required class="w-full px-3.5 py-2.5 rounded-xl bg-ocean-900 border border-sky-400/30 text-white text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-sky-200 mb-1">Kategori *</label>
+                                <select id="editPortCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-ocean-900 border border-sky-400/30 text-white text-sm">
+                                    <option value="POS Kasir">POS Kasir</option>
+                                    <option value="Website">Website</option>
+                                    <option value="Custom App">Custom App</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                                <div class="sm:col-span-4">
+                                    <img id="editPortPreviewImg" src="" alt="Preview Edit" class="w-full h-28 object-cover rounded-xl border border-sky-400/30 bg-ocean-900">
+                                </div>
+                                <div class="sm:col-span-8 space-y-2.5">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-sky-200 mb-1">Upload File Gambar Baru (Opsional)</label>
+                                        <input type="file" id="editPortFile" accept="image/*" onchange="previewSelectedFile(this, 'editPortPreviewImg', 'editPortImage')" class="w-full text-xs text-sky-200 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-500 file:text-white hover:file:bg-sky-400">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-sky-200 mb-1">Atau Ganti URL Foto Langsung *</label>
+                                        <input type="text" id="editPortImage" required oninput="document.getElementById('editPortPreviewImg').src=this.value" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-ocean-900 border border-sky-400/30 text-white text-xs">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-sky-200 mb-1">Fitur Utama (Tech Stack)</label>
+                                <input type="text" id="editPortTech" class="w-full px-3.5 py-2.5 rounded-xl bg-ocean-900 border border-sky-400/30 text-white text-sm">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-sky-200 mb-1">Deskripsi Singkat *</label>
+                                <textarea id="editPortDesc" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-ocean-900 border border-sky-400/30 text-white text-sm"></textarea>
+                            </div>
+                            <div class="sm:col-span-2 flex gap-3">
+                                <button type="submit" id="saveEditPortBtn" class="btn-ocean-primary flex-1 py-3 rounded-xl text-sm font-bold text-white">
+                                    Simpan Perubahan Gambar &amp; Info
+                                </button>
+                                <button type="button" onclick="cancelEditPortfolio()" class="px-5 py-3 rounded-xl bg-ocean-800 text-sky-200 text-sm font-bold">
+                                    Batal
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Daftar Portofolio untuk Diedit -->
+                    <div id="adminPortfolioList" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-96 overflow-y-auto pr-1">
+                        <!-- Diisi via JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Tab 3: Tambah Portofolio Baru -->
                 <div id="adminAddPortfolioTab" class="hidden">
                     <form onsubmit="event.preventDefault(); handleAddPortfolio();" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
@@ -699,9 +768,20 @@
                                 <option value="Custom App">Custom App</option>
                             </select>
                         </div>
-                        <div class="sm:col-span-2">
-                            <label class="block text-xs font-semibold text-sky-200 mb-1">URL Foto / Screenshot Tampilan *</label>
-                            <input type="url" id="newPortImage" required placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-ocean-950 border border-sky-400/30 text-white text-sm">
+                        <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                            <div class="sm:col-span-4">
+                                <img id="newPortPreviewImg" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Preview Baru" class="w-full h-24 object-cover rounded-xl border border-sky-400/30 bg-ocean-950">
+                            </div>
+                            <div class="sm:col-span-8 space-y-2">
+                                <div>
+                                    <label class="block text-xs font-semibold text-sky-200 mb-1">Upload File Foto dari HP/Laptop</label>
+                                    <input type="file" id="newPortFile" accept="image/*" onchange="previewSelectedFile(this, 'newPortPreviewImg', 'newPortImage')" class="w-full text-xs text-sky-200 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-500 file:text-white hover:file:bg-sky-400">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-sky-200 mb-1">Atau Tempel URL Foto / Screenshot *</label>
+                                    <input type="text" id="newPortImage" required oninput="document.getElementById('newPortPreviewImg').src=this.value" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-ocean-950 border border-sky-400/30 text-white text-xs">
+                                </div>
+                            </div>
                         </div>
                         <div class="sm:col-span-2">
                             <label class="block text-xs font-semibold text-sky-200 mb-1">Fitur Utama (Tech Stack)</label>
@@ -712,7 +792,7 @@
                             <textarea id="newPortDesc" rows="2" required placeholder="Jelaskan kegunaan aplikasi ini..." class="w-full px-3.5 py-2.5 rounded-xl bg-ocean-950 border border-sky-400/30 text-white text-sm"></textarea>
                         </div>
                         <div class="sm:col-span-2">
-                            <button type="submit" class="btn-ocean-primary w-full py-3 rounded-xl text-sm font-bold text-white">
+                            <button type="submit" id="saveNewPortBtn" class="btn-ocean-primary w-full py-3 rounded-xl text-sm font-bold text-white">
                                 Simpan &amp; Tampilkan di Galeri
                             </button>
                         </div>
@@ -830,156 +910,31 @@
         let localInquiries = [];
         let currentCategory = 'Semua';
         let currentOffset = 0;
+        let activePreviewIndex = -1;
+        let isAdminAuthenticated = false;
         const PAGE_LIMIT = 6;
 
         // ====================================================================
         // 3. INISIALISASI HALAMAN & PAGINATION ANTI-LAG
         // ====================================================================
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', async function() {
             document.getElementById('currentYear').textContent = new Date().getFullYear();
+            if (isSupabaseReady && supabaseClient) {
+                const { data } = await supabaseClient.auth.getSession();
+                isAdminAuthenticated = !!(data && data.session);
+            } else {
+                isAdminAuthenticated = true;
+            }
             fetchPortfolios(true);
         });
-
-        async function fetchPortfolios(reset) {
-            if (reset) {
-                currentOffset = 0;
-                portfolioItems = [];
-            }
-
-            if (isSupabaseReady && supabaseClient) {
-                try {
-                    let query = supabaseClient
-                        .from('portfolios')
-                        .select('*')
-                        .order('created_at', { ascending: false })
-                        .range(currentOffset, currentOffset + PAGE_LIMIT - 1);
-
-                    if (currentCategory !== 'Semua') {
-                        query = query.eq('category', currentCategory);
-                    }
-
-                    const { data, error } = await query;
-                    if (error) throw error;
-
-                    if (data && data.length > 0) {
-                        portfolioItems = portfolioItems.concat(data);
-                        currentOffset += data.length;
-                        renderPortfolioGrid(portfolioItems);
-                        toggleLoadMore(data.length === PAGE_LIMIT);
-                        return;
-                    } else if (reset) {
-                        // Jika tabel Supabase masih kosong, gunakan data awal siap pakai
-                        applyLocalPortfolioFilter();
-                        return;
-                    }
-                } catch (err) {
-                    console.warn('Fallback ke data lokal:', err.message);
-                    applyLocalPortfolioFilter();
-                    return;
-                }
-            } else {
-                applyLocalPortfolioFilter();
-            }
-        }
-
-        function applyLocalPortfolioFilter() {
-            if (currentCategory === 'Semua') {
-                portfolioItems = INITIAL_PORTFOLIOS.slice();
-            } else {
-                portfolioItems = INITIAL_PORTFOLIOS.filter(function(item) {
-                    return item.category === currentCategory;
-                });
-            }
-            renderPortfolioGrid(portfolioItems);
-            toggleLoadMore(false);
-        }
-
-        function filterPortfolios(category, btnEl) {
-            currentCategory = category;
-            const buttons = document.querySelectorAll('.filter-btn');
-            for (let i = 0; i < buttons.length; i++) {
-                buttons[i].className = 'filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-ocean-800/80 text-sky-200 hover:bg-ocean-700 border border-sky-400/20 transition-all';
-            }
-            if (btnEl) {
-                btnEl.className = 'filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-sky-500 text-white shadow-lg shadow-sky-500/30 transition-all';
-            }
-            fetchPortfolios(true);
-        }
-
-        function loadMorePortfolios() {
-            fetchPortfolios(false);
-        }
-
-        function toggleLoadMore(show) {
-            const wrapper = document.getElementById('loadMoreWrapper');
-            if (show) {
-                wrapper.classList.remove('hidden');
-            } else {
-                wrapper.classList.add('hidden');
-            }
-        }
-
-        // ====================================================================
-        // 4. RENDER DOM PORTOFOLIO (STRING CONCATENATION KLASIK - ANTI SYNTAX ERROR)
-        // ====================================================================
-        function escapeHtml(text) {
-            if (!text) return '';
-            return String(text)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        function renderPortfolioGrid(items) {
-            const grid = document.getElementById('portfolioGrid');
-            if (!items || items.length === 0) {
-                grid.innerHTML = '<div class="col-span-full text-center py-12 text-sky-200/75">Belum ada contoh pada kategori ini.</div>';
-                return;
-            }
-
-            let html = '';
-            for (let i = 0; i < items.length; i++) {
-                const item = items[i];
-                const safeTitle = escapeHtml(item.title);
-                const safeCat = escapeHtml(item.category);
-                const safeDesc = escapeHtml(item.description);
-                const safeImg = escapeHtml(item.image_url);
-                const safeTech = escapeHtml(item.tech_stack || 'Web App • Siap Pakai');
-                const waText = encodeURIComponent('Halo Ruang Digital, saya tertarik membuat aplikasi seperti contoh "' + item.title + '". Boleh konsultasi?');
-                const waLink = 'https://wa.me/' + WA_ADMIN_NUMBER + '?text=' + waText;
-
-                html += '<div class="ocean-card rounded-2xl overflow-hidden flex flex-col group">';
-                html += '  <div class="relative h-52 overflow-hidden cursor-pointer bg-ocean-950" onclick="openPreviewModal(' + i + ')">';
-                html += '    <img src="' + safeImg + '" alt="' + safeTitle + '" onerror="this.src=\'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80\'" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">';
-                html += '    <div class="absolute inset-0 bg-gradient-to-t from-ocean-950/90 via-ocean-950/20 to-transparent"></div>';
-                html += '    <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-ocean-950/85 border border-sky-400/40 text-sky-300 text-xs font-bold">' + safeCat + '</span>';
-                html += '    <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-sky-500/90 text-white text-[11px] font-bold opacity-90 group-hover:opacity-100">Klik Perbesar</span>';
-                html += '  </div>';
-                html += '  <div class="p-5 flex-1 flex flex-col justify-between space-y-4">';
-                html += '    <div class="space-y-2">';
-                html += '      <p class="text-[11px] font-semibold text-sky-400">' + safeTech + '</p>';
-                html += '      <h3 class="text-lg font-bold text-white leading-snug">' + safeTitle + '</h3>';
-                html += '      <p class="text-xs sm:text-sm text-sky-100/75 leading-relaxed line-clamp-3">' + safeDesc + '</p>';
-                html += '    </div>';
-                html += '    <div class="pt-2 flex items-center gap-2.5">';
-                html += '      <button type="button" onclick="openPreviewModal(' + i + ')" class="flex-1 py-2.5 px-3 rounded-xl bg-ocean-800 hover:bg-ocean-700 text-sky-200 border border-sky-400/25 text-xs font-bold transition-colors">Detail Foto</button>';
-                html += '      <a href="' + waLink + '" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl btn-wa text-white text-xs font-bold text-center">Pesan Serupa</a>';
-                html += '    </div>';
-                html += '  </div>';
-                html += '</div>';
-            }
-
-            grid.innerHTML = html;
-        }
-
+// ... existing code ... -->
         // ====================================================================
         // 5. MODAL PREVIEW FOTO FULL-SCREEN
         // ====================================================================
         function openPreviewModal(index) {
             const item = portfolioItems[index];
             if (!item) return;
+            activePreviewIndex = index;
 
             document.getElementById('previewModalImg').src = item.image_url;
             document.getElementById('previewModalCategory').textContent = item.category;
@@ -990,90 +945,64 @@
             const waText = encodeURIComponent('Halo Ruang Digital, saya mau pesan pembuatan aplikasi seperti "' + item.title + '" (mulai 100 ribuan).');
             document.getElementById('previewModalWaBtn').href = 'https://wa.me/' + WA_ADMIN_NUMBER + '?text=' + waText;
 
+            const editBtn = document.getElementById('previewModalEditBtn');
+            if (isAdminAuthenticated) {
+                editBtn.classList.remove('hidden');
+            } else {
+                editBtn.classList.add('hidden');
+            }
+
             const modal = document.getElementById('previewModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
 
+        function openEditPortfolioFromPreview() {
+            const targetIndex = activePreviewIndex;
+            closePreviewModal();
+            openAdminModal().then(function() {
+                switchAdminTab('managePortfolio');
+                startEditPortfolio(targetIndex);
+            });
+        }
+
         function closePreviewModal() {
-            const modal = document.getElementById('previewModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
+// ... existing code ... -->
         // ====================================================================
-        // 6. FORM KONSULTASI (OPTIMISTIC UI + SUPABASE + DIRECT WHATSAPP)
+        // 7. PANEL ADMIN RUANG DIGITAL (KELOLA LEADS & EDIT FOTO PORTOFOLIO)
         // ====================================================================
-        function generateTicketCode() {
-            const now = new Date();
-            const yyyy = now.getFullYear();
-            const mm = String(now.getMonth() + 1).padStart(2, '0');
-            const dd = String(now.getDate()).padStart(2, '0');
-            const rand = String(Math.floor(1000 + Math.random() * 9000));
-            return 'RD-' + yyyy + mm + dd + '-' + rand;
-        }
-
-        async function handleInquirySubmit() {
-            const nameInput = document.getElementById('clientName');
-            const waInput = document.getElementById('clientWa');
-            const serviceInput = document.getElementById('serviceType');
-            const notesInput = document.getElementById('projectNotes');
-
-            const clientName = String(nameInput.value || '').trim();
-            const whatsappNumber = String(waInput.value || '').trim();
-            const serviceType = String(serviceInput.value || '').trim();
-            const projectNotes = String(notesInput.value || '').trim();
-
-            if (!clientName || !whatsappNumber) {
-                showToast('Data Belum Lengkap', 'Mohon isi nama dan nomor WhatsApp Anda terlebih dahulu.', true);
-                return;
-            }
-
-            const ticketCode = generateTicketCode();
-            const payload = {
-                ticket_code: ticketCode,
-                client_name: clientName,
-                whatsapp_number: whatsappNumber,
-                service_type: serviceType,
-                project_notes: projectNotes || '-',
-                status: 'Baru'
-            };
-
-            // Optimistic UI: Simpan lokal dan tampilkan notifikasi instan
-            localInquiries.unshift(payload);
-            showToast('Permintaan Tercatat (' + ticketCode + ')', 'Mengarahkan Anda ke WhatsApp Admin Ruang Digital...');
-
-            // Kirim asynchronous ke Supabase jika aktif
-            if (isSupabaseReady && supabaseClient) {
-                try {
-                    await supabaseClient.from('inquiries').insert([payload]);
-                } catch (err) {
-                    console.warn('Gagal sinkron ke Supabase, tetap lanjut ke WA:', err.message);
+        function previewSelectedFile(fileInput, previewImgId, urlInputId) {
+            if (!fileInput.files || !fileInput.files[0]) return;
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById(previewImgId).src = e.target.result;
+                if (!isSupabaseReady) {
+                    document.getElementById(urlInputId).value = e.target.result;
+                } else {
+                    document.getElementById(urlInputId).value = 'https://storage-pending/' + file.name;
                 }
-            }
-
-            // Susun pesan WhatsApp otomatis
-            const waMessage =
-                'Halo *Ruang Digital* 👋\n' +
-                'Saya ingin konsultasi pembuatan web/aplikasi (Mulai 100 Ribuan).\n\n' +
-                '• *Kode Tiket:* ' + ticketCode + '\n' +
-                '• *Nama:* ' + clientName + '\n' +
-                '• *No. WA:* ' + whatsappNumber + '\n' +
-                '• *Layanan:* ' + serviceType + '\n' +
-                '• *Kebutuhan:* ' + (projectNotes || 'Ingin konsultasi detail fitur');
-
-            const waUrl = 'https://wa.me/' + WA_ADMIN_NUMBER + '?text=' + encodeURIComponent(waMessage);
-
-            // Reset form & buka WhatsApp
-            document.getElementById('inquiryForm').reset();
-            setTimeout(function() {
-                window.open(waUrl, '_blank', 'noopener,noreferrer');
-            }, 600);
+            };
+            reader.readAsDataURL(file);
         }
 
-        // ====================================================================
-        // 7. PANEL ADMIN RUANG DIGITAL (KELOLA LEADS & TAMBAH FOTO PORTOFOLIO)
-        // ====================================================================
+        async function uploadImageToSupabase(file) {
+            if (!isSupabaseReady || !supabaseClient || !file) return null;
+            const fileExt = file.name.split('.').pop();
+            const fileName = 'port-' + Date.now() + '-' + Math.floor(Math.random() * 1000) + '.' + fileExt;
+            const { error } = await supabaseClient.storage
+                .from('portfolio-images')
+                .upload(fileName, file, { cacheControl: '3600', upsert: true });
+
+            if (error) {
+                throw error;
+            }
+            const { data } = supabaseClient.storage
+                .from('portfolio-images')
+                .getPublicUrl(fileName);
+            return data ? data.publicUrl : null;
+        }
+
         async function openAdminModal() {
             const modal = document.getElementById('adminModal');
             modal.classList.remove('hidden');
@@ -1084,20 +1013,25 @@
             const dashSec = document.getElementById('adminDashboardSection');
 
             if (!isSupabaseReady) {
+                isAdminAuthenticated = true;
                 statusBadge.textContent = 'Mode Preview Lokal (Isi SUPABASE_URL & ANON_KEY di kode untuk mode live)';
                 loginSec.classList.add('hidden');
                 dashSec.classList.remove('hidden');
                 renderAdminLeads(localInquiries);
+                renderAdminPortfolioList();
                 return;
             }
 
             statusBadge.textContent = 'Terhubung ke Supabase Cloud';
             const { data } = await supabaseClient.auth.getSession();
             if (data && data.session) {
+                isAdminAuthenticated = true;
                 loginSec.classList.add('hidden');
                 dashSec.classList.remove('hidden');
                 fetchAdminLeads();
+                renderAdminPortfolioList();
             } else {
+                isAdminAuthenticated = false;
                 loginSec.classList.remove('hidden');
                 dashSec.classList.add('hidden');
             }
@@ -1120,141 +1054,238 @@
                 return;
             }
 
+            isAdminAuthenticated = true;
             showToast('Login Berhasil', 'Selamat datang kembali, Admin Ruang Digital!');
             document.getElementById('adminLoginSection').classList.add('hidden');
             document.getElementById('adminDashboardSection').classList.remove('hidden');
             fetchAdminLeads();
+            renderAdminPortfolioList();
         }
 
         async function handleAdminLogout() {
             if (isSupabaseReady && supabaseClient) {
                 await supabaseClient.auth.signOut();
             }
+            isAdminAuthenticated = false;
             closeAdminModal();
             showToast('Keluar', 'Sesi admin telah ditutup.');
         }
 
         function switchAdminTab(tabName) {
             const leadsTab = document.getElementById('adminLeadsTab');
+            const manageTab = document.getElementById('adminManagePortfolioTab');
             const addTab = document.getElementById('adminAddPortfolioTab');
             const btnLeads = document.getElementById('tabLeadsBtn');
+            const btnManage = document.getElementById('tabManagePortfolioBtn');
             const btnAdd = document.getElementById('tabAddPortfolioBtn');
+
+            leadsTab.classList.add('hidden');
+            manageTab.classList.add('hidden');
+            addTab.classList.add('hidden');
+            btnLeads.className = 'px-4 py-2 rounded-xl bg-ocean-800 text-sky-200 text-xs font-bold';
+            btnManage.className = 'px-4 py-2 rounded-xl bg-ocean-800 text-sky-200 text-xs font-bold';
+            btnAdd.className = 'px-4 py-2 rounded-xl bg-ocean-800 text-sky-200 text-xs font-bold';
 
             if (tabName === 'leads') {
                 leadsTab.classList.remove('hidden');
-                addTab.classList.add('hidden');
                 btnLeads.className = 'px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-bold';
-                btnAdd.className = 'px-4 py-2 rounded-xl bg-ocean-800 text-sky-200 text-xs font-bold';
+            } else if (tabName === 'managePortfolio') {
+                manageTab.classList.remove('hidden');
+                btnManage.className = 'px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-bold';
+                renderAdminPortfolioList();
             } else {
-                leadsTab.classList.add('hidden');
                 addTab.classList.remove('hidden');
                 btnAdd.className = 'px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-bold';
-                btnLeads.className = 'px-4 py-2 rounded-xl bg-ocean-800 text-sky-200 text-xs font-bold';
             }
         }
 
-        async function fetchAdminLeads() {
-            if (!isSupabaseReady) {
-                renderAdminLeads(localInquiries);
-                return;
-            }
-            const { data, error } = await supabaseClient
-                .from('inquiries')
-                .select('*')
-                .order('created_at', { ascending: false })
-                .limit(30);
-
-            if (!error && data) {
-                renderAdminLeads(data);
-            }
-        }
-
-        function renderAdminLeads(list) {
-            const tbody = document.getElementById('adminLeadsTableBody');
-            if (!list || list.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-sky-300/70">Belum ada data konsultasi masuk.</td></tr>';
+        function renderAdminPortfolioList() {
+            const container = document.getElementById('adminPortfolioList');
+            if (!portfolioItems || portfolioItems.length === 0) {
+                container.innerHTML = '<div class="col-span-full text-center py-6 text-sky-300/70 text-xs">Belum ada item portofolio.</div>';
                 return;
             }
 
-            let rows = '';
-            for (let i = 0; i < list.length; i++) {
-                const row = list[i];
-                const cleanWa = String(row.whatsapp_number || '').replace(/[^0-9]/g, '');
-                const formattedWa = cleanWa.startsWith('0') ? '62' + cleanWa.slice(1) : cleanWa;
-                const replyUrl = 'https://wa.me/' + formattedWa + '?text=' + encodeURIComponent('Halo ' + row.client_name + ', kami dari Ruang Digital menindaklanjuti permintaan Anda (' + row.service_type + ').');
-
-                rows += '<tr>';
-                rows += '  <td class="py-3 px-2 font-mono text-xs text-sky-300">' + escapeHtml(row.ticket_code) + '</td>';
-                rows += '  <td class="py-3 px-2 font-bold text-white">' + escapeHtml(row.client_name) + '<br><span class="text-xs font-normal text-sky-300">' + escapeHtml(row.whatsapp_number) + '</span></td>';
-                rows += '  <td class="py-3 px-2">' + escapeHtml(row.service_type) + '</td>';
-                rows += '  <td class="py-3 px-2 text-xs text-sky-100/80">' + escapeHtml(row.project_notes) + '</td>';
-                rows += '  <td class="py-3 px-2"><a href="' + replyUrl + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg btn-wa text-white text-xs font-bold inline-block">Balas WA</a></td>';
-                rows += '</tr>';
+            let html = '';
+            for (let i = 0; i < portfolioItems.length; i++) {
+                const item = portfolioItems[i];
+                html += '<div class="p-3 rounded-2xl bg-ocean-950/80 border border-sky-400/20 flex items-center gap-3">';
+                html += '  <img src="' + escapeHtml(item.image_url) + '" alt="' + escapeHtml(item.title) + '" class="w-20 h-16 object-cover rounded-xl shrink-0 bg-ocean-900">';
+                html += '  <div class="flex-1 min-w-0">';
+                html += '    <span class="text-[10px] font-bold text-sky-400 uppercase">' + escapeHtml(item.category) + '</span>';
+                html += '    <h5 class="text-xs sm:text-sm font-bold text-white truncate">' + escapeHtml(item.title) + '</h5>';
+                html += '    <div class="mt-2 flex gap-2">';
+                html += '      <button type="button" onclick="startEditPortfolio(' + i + ')" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500 text-sky-300 hover:text-white text-[11px] font-bold transition-colors">Edit Gambar</button>';
+                html += '      <button type="button" onclick="handleDeletePortfolio(' + i + ')" class="px-2.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white text-[11px] font-bold transition-colors">Hapus</button>';
+                html += '    </div>';
+                html += '  </div>';
+                html += '</div>';
             }
-            tbody.innerHTML = rows;
+            container.innerHTML = html;
         }
 
-        async function handleAddPortfolio() {
-            const title = String(document.getElementById('newPortTitle').value || '').trim();
-            const category = String(document.getElementById('newPortCategory').value || '').trim();
-            const imageUrl = String(document.getElementById('newPortImage').value || '').trim();
-            const techStack = String(document.getElementById('newPortTech').value || '').trim() || 'Web App • Siap Pakai';
-            const description = String(document.getElementById('newPortDesc').value || '').trim();
+        function startEditPortfolio(index) {
+            const item = portfolioItems[index];
+            if (!item) return;
 
-            const newItem = {
-                title: title,
-                category: category,
-                image_url: imageUrl,
-                tech_stack: techStack,
-                description: description
-            };
+            document.getElementById('editPortId').value = item.id || '';
+            document.getElementById('editPortIndex').value = index;
+            document.getElementById('editPortTitle').value = item.title || '';
+            document.getElementById('editPortCategory').value = item.category || 'POS Kasir';
+            document.getElementById('editPortImage').value = item.image_url || '';
+            document.getElementById('editPortPreviewImg').src = item.image_url || '';
+            document.getElementById('editPortTech').value = item.tech_stack || '';
+            document.getElementById('editPortDesc').value = item.description || '';
+            document.getElementById('editPortFile').value = '';
 
-            // Optimistic UI: Langsung tampilkan di galeri
-            INITIAL_PORTFOLIOS.unshift(newItem);
-            portfolioItems.unshift(newItem);
+            document.getElementById('editPortfolioFormWrapper').classList.remove('hidden');
+        }
+
+        function cancelEditPortfolio() {
+            document.getElementById('editPortfolioFormWrapper').classList.add('hidden');
+        }
+
+        async function handleUpdatePortfolio() {
+            const idx = parseInt(document.getElementById('editPortIndex').value, 10);
+            const id = String(document.getElementById('editPortId').value || '').trim();
+            const title = String(document.getElementById('editPortTitle').value || '').trim();
+            const category = String(document.getElementById('editPortCategory').value || '').trim();
+            let imageUrl = String(document.getElementById('editPortImage').value || '').trim();
+            const techStack = String(document.getElementById('editPortTech').value || '').trim() || 'Web App • Siap Pakai';
+            const description = String(document.getElementById('editPortDesc').value || '').trim();
+            const fileInput = document.getElementById('editPortFile');
+
+            const saveBtn = document.getElementById('saveEditPortBtn');
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Menyimpan Gambar...';
+
+            try {
+                if (isSupabaseReady && fileInput.files && fileInput.files[0]) {
+                    const uploadedUrl = await uploadImageToSupabase(fileInput.files[0]);
+                    if (uploadedUrl) {
+                        imageUrl = uploadedUrl;
+                    }
+                }
+
+                const updatedFields = {
+                    title: title,
+                    category: category,
+                    image_url: imageUrl,
+                    tech_stack: techStack,
+                    description: description
+                };
+
+                // Optimistic UI: Langsung perbarui tampilan galeri dan daftar admin
+                if (!isNaN(idx) && portfolioItems[idx]) {
+                    portfolioItems[idx] = Object.assign({}, portfolioItems[idx], updatedFields);
+                    renderPortfolioGrid(portfolioItems);
+                    renderAdminPortfolioList();
+                }
+
+                if (isSupabaseReady && supabaseClient && id && !id.startsWith('demo-')) {
+                    const { error } = await supabaseClient
+                        .from('portfolios')
+                        .update(updatedFields)
+                        .eq('id', id);
+                    if (error) throw error;
+                } else if (isSupabaseReady && supabaseClient && id.startsWith('demo-')) {
+                    // Jika item awal masih demo, simpan sebagai baris baru di Supabase
+                    const { data, error } = await supabaseClient
+                        .from('portfolios')
+                        .insert([updatedFields])
+                        .select();
+                    if (!error && data && data[0] && !isNaN(idx)) {
+                        portfolioItems[idx] = data[0];
+                    }
+                }
+
+                cancelEditPortfolio();
+                showToast('Gambar Diperbarui', 'Perubahan foto dan detail portofolio berhasil disimpan!');
+            } catch (err) {
+                showToast('Gagal Memperbarui', err.message, true);
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'Simpan Perubahan Gambar & Info';
+            }
+        }
+
+        async function handleDeletePortfolio(index) {
+            const item = portfolioItems[index];
+            if (!item) return;
+
+            portfolioItems.splice(index, 1);
             renderPortfolioGrid(portfolioItems);
+            renderAdminPortfolioList();
 
-            if (isSupabaseReady && supabaseClient) {
-                const { error } = await supabaseClient.from('portfolios').insert([newItem]);
+            if (isSupabaseReady && supabaseClient && item.id && !String(item.id).startsWith('demo-')) {
+                const { error } = await supabaseClient.from('portfolios').delete().eq('id', item.id);
                 if (error) {
-                    showToast('Peringatan Supabase', 'Tampil lokal, namun gagal simpan ke database: ' + error.message, true);
+                    showToast('Gagal Hapus di Database', error.message, true);
                     return;
                 }
             }
-
-            document.getElementById('newPortTitle').value = '';
-            document.getElementById('newPortImage').value = '';
-            document.getElementById('newPortTech').value = '';
-            document.getElementById('newPortDesc').value = '';
-
-            showToast('Portofolio Ditambahkan', 'Contoh proyek baru langsung tampil di halaman utama!');
-            switchAdminTab('leads');
+            showToast('Portofolio Dihapus', 'Item telah dihapus dari galeri.');
         }
 
-        // ====================================================================
-        // 8. CUSTOM TOAST NOTIFICATION
-        // ====================================================================
-        let toastTimer = null;
-        function showToast(title, message, isError) {
-            const toast = document.getElementById('customToast');
-            const icon = document.getElementById('toastIcon');
-            document.getElementById('toastTitle').textContent = title;
-            document.getElementById('toastMessage').textContent = message;
+        async function fetchAdminLeads() {
+// ... existing code ... -->
+        async function handleAddPortfolio() {
+            const title = String(document.getElementById('newPortTitle').value || '').trim();
+            const category = String(document.getElementById('newPortCategory').value || '').trim();
+            let imageUrl = String(document.getElementById('newPortImage').value || '').trim();
+            const techStack = String(document.getElementById('newPortTech').value || '').trim() || 'Web App • Siap Pakai';
+            const description = String(document.getElementById('newPortDesc').value || '').trim();
+            const fileInput = document.getElementById('newPortFile');
 
-            if (isError) {
-                icon.textContent = '!';
-                icon.className = 'w-8 h-8 rounded-xl bg-red-500/20 text-red-300 flex items-center justify-center shrink-0 font-bold';
-            } else {
-                icon.textContent = '✓';
-                icon.className = 'w-8 h-8 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0 font-bold';
+            const saveBtn = document.getElementById('saveNewPortBtn');
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Mengunggah & Menyimpan...';
+
+            try {
+                if (isSupabaseReady && fileInput.files && fileInput.files[0]) {
+                    const uploadedUrl = await uploadImageToSupabase(fileInput.files[0]);
+                    if (uploadedUrl) {
+                        imageUrl = uploadedUrl;
+                    }
+                }
+
+                const newItem = {
+                    title: title,
+                    category: category,
+                    image_url: imageUrl,
+                    tech_stack: techStack,
+                    description: description
+                };
+
+                if (isSupabaseReady && supabaseClient) {
+                    const { data, error } = await supabaseClient.from('portfolios').insert([newItem]).select();
+                    if (error) {
+                        showToast('Peringatan Supabase', 'Gagal simpan ke database: ' + error.message, true);
+                        return;
+                    }
+                    if (data && data[0]) {
+                        portfolioItems.unshift(data[0]);
+                    }
+                } else {
+                    newItem.id = 'demo-' + Date.now();
+                    INITIAL_PORTFOLIOS.unshift(newItem);
+                    portfolioItems.unshift(newItem);
+                }
+
+                renderPortfolioGrid(portfolioItems);
+                document.getElementById('newPortTitle').value = '';
+                document.getElementById('newPortImage').value = '';
+                document.getElementById('newPortFile').value = '';
+                document.getElementById('newPortTech').value = '';
+                document.getElementById('newPortDesc').value = '';
+
+                showToast('Portofolio Ditambahkan', 'Contoh proyek baru langsung tampil di halaman utama!');
+                switchAdminTab('managePortfolio');
+            } catch (err) {
+                showToast('Gagal Upload', err.message, true);
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'Simpan & Tampilkan di Galeri';
             }
-
-            toast.classList.remove('hidden');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(function() {
-                toast.classList.add('hidden');
-            }, 4500);
         }
-    </script>
-</body>
-</html>
+// ... existing code ... -->
