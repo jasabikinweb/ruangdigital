@@ -198,7 +198,7 @@
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-1">
                         <a href="https://wa.me/6285719555091?text=Halo%20Ruang%20Digital%2C%20saya%20mau%20tanya-tanya%20jasa%20pembuatan%20web%2Faplikasi%20mulai%20100%20ribuan." target="_blank" rel="noopener noreferrer" class="btn-wa px-6 py-3.5 sm:px-7 sm:py-4 rounded-2xl text-sm sm:text-base font-bold text-white flex items-center justify-center gap-2.5">
                             <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-                            <span>Konsultasi Gratis (0857-1955-5091)</span>
+                            <span>Konsultasi via WA</span>
                         </a>
                         <a href="#portofolio" class="btn-ocean-primary px-6 py-3.5 sm:px-7 sm:py-4 rounded-2xl text-sm sm:text-base font-bold text-white flex items-center justify-center gap-2">
                             <span>Lihat Contoh Desain &amp; Web</span>
@@ -446,18 +446,6 @@
 
             <!-- Grid Kartu Portofolio (Diisi Dinamis via JS + Supabase / Fallback Foto Siap Pakai) -->
             <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
-                    <div class="h-4 bg-ocean-800 rounded w-full"></div>
-                </div>
-                <div class="ocean-card rounded-2xl p-4 animate-pulse space-y-4">
-                    <div class="h-48 bg-ocean-800 rounded-xl"></div>
-                    <div class="h-5 bg-ocean-800 rounded w-3/4"></div>
-                    <div class="h-4 bg-ocean-800 rounded w-full"></div>
-                </div>
-                <div class="ocean-card rounded-2xl p-4 animate-pulse space-y-4">
-                    <div class="h-48 bg-ocean-800 rounded-xl"></div>
-                    <div class="h-5 bg-ocean-800 rounded w-3/4"></div>
-                    <div class="h-4 bg-ocean-800 rounded w-full"></div>
-                </div>
             </div>
 
             <!-- Tombol Muat Lebih Banyak (Pagination Anti-Lag) -->
@@ -498,11 +486,11 @@
                             </div>
                             <div>
                                 <p class="text-xs text-sky-300 font-semibold">WhatsApp Admin Ruang Digital</p>
-                                <p class="text-base sm:text-lg font-extrabold text-white">0857-1955-5091</p>
+                                <p class="text-base sm:text-lg font-extrabold text-white">Respon Cepat &amp; Konsultasi Gratis</p>
                             </div>
                         </div>
                         <a href="https://wa.me/6285719555091?text=Halo%20Ruang%20Digital%2C%20saya%20ingin%20konsultasi%20pembuatan%20website%2Faplikasi." target="_blank" rel="noopener noreferrer" class="btn-wa w-full py-3 rounded-xl text-sm font-bold text-white flex items-center justify-center gap-2">
-                            <span>Langsung Chat via WhatsApp</span>
+                            <span>Chat WA</span>
                         </a>
                     </div>
 
@@ -528,6 +516,7 @@
                     <div class="ocean-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl">
                         <h3 class="text-lg sm:text-xl font-bold text-white mb-1">Formulir Pemesanan &amp; Konsultasi</h3>
                         <p class="text-xs text-sky-200/75 mb-5 sm:mb-6">Data Anda otomatis tercatat dan siap diteruskan ke WhatsApp kami.</p>
+                        <form onsubmit="event.preventDefault(); handleInquirySubmit();" class="space-y-4">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
                                     <label for="clientName" class="block text-xs font-semibold text-sky-200 mb-1.5">Nama Lengkap / Nama Usaha *</label>
@@ -577,8 +566,11 @@
                 <span class="text-base sm:text-lg font-extrabold text-white">Ruang <span class="text-sky-400">Digital</span></span>
                 <p class="text-[11px] sm:text-xs text-sky-200/65 mt-1">Jasa Pembuatan Website, POS Kasir &amp; Custom Aplikasi • Mulai Harga 100 Ribuan</p>
             </div>
-            <div class="flex items-center justify-center sm:justify-end gap-2 text-[11px] sm:text-xs text-sky-200/65">
-                <span>&copy; <span id="currentYear"></span> Ruang Digital. WhatsApp: <a href="https://wa.me/6285719555091" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline font-semibold">0857-1955-5091</a></span>
+            <div class="flex items-center justify-center sm:justify-end gap-3 text-[11px] sm:text-xs text-sky-200/65">
+                <span>&copy; <span id="currentYear"></span> Ruang Digital.</span>
+                <a href="https://wa.me/6285719555091?text=Halo%20Ruang%20Digital%2C%20saya%20ingin%20konsultasi." target="_blank" rel="noopener noreferrer" class="btn-wa px-3 py-1.5 rounded-lg text-white font-bold text-[11px] inline-flex items-center gap-1.5">
+                    <span>Chat WA</span>
+                </a>
                 <!-- Tombol Panel Admin Titik Kecil Samar -->
                 <button type="button" id="openAdminBtn" onclick="openAdminModal()" aria-label="Akses Admin" class="w-4 h-4 rounded-full inline-flex items-center justify-center opacity-25 hover:opacity-80 focus:outline-none cursor-pointer transition-opacity">
                     <span class="w-1.5 h-1.5 rounded-full bg-sky-400/60 block"></span>
@@ -624,7 +616,7 @@
     ====================================================================== -->
     <a href="https://wa.me/6285719555091?text=Halo%20Ruang%20Digital%2C%20saya%20tertarik%20jasa%20pembuatan%20web%2Faplikasi%20mulai%20100%20ribuan." target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp Ruang Digital" class="hidden md:flex fixed bottom-6 right-6 z-40 btn-wa px-5 py-3.5 rounded-full text-white font-bold text-sm items-center gap-2.5 shadow-2xl">
         <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-        <span>Chat WA 0857-1955-5091</span>
+        <span>Chat WA</span>
     </a>
 
     <!-- ======================================================================
